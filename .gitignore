@@ -12,12 +12,18 @@ node_modules/
 dist/
 dist-ssr/
 .vite/
+.tmp/
+.pnpm-store/
+*.tsbuildinfo
 coverage/
 *.local
 pnpm-debug.log*
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# ---------- 临时文件 ----------
+index.db
 
 # ---------- IDE ----------
 .idea/
