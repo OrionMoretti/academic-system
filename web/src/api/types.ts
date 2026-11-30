@@ -15,7 +15,15 @@ export interface LoginResult {
   userId: number
   username: string
   realName: string
-  userType: 'STUDENT' | 'TEACHER' | 'ADMIN' | 'ACADEMIC' | 'SECRETARY'
+  userType:
+    | 'STUDENT'
+    | 'TEACHER'
+    | 'ADMIN'
+    | 'ACADEMIC'
+    | 'SECRETARY'
+    | 'SUPER_ADMIN'
+    | 'ACADEMIC_ADMIN'
+    | 'DEPT_SECRETARY'
   roles: string[]
   token: string | null
   expireSeconds: number | null

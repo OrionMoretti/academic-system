@@ -2,10 +2,19 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 /**
- * 模块 1 使用静态路由，路由守卫里再做一次角色校验。
+ * 模块 2 使用静态路由，路由守卫里再做一次角色校验。
  * 模块 14 接入后端菜单后，可把 children 改为 menu 动态 addRoute，
  * 页面组件路径与菜单 component 字段约定保持一致。
  */
+const ADMIN_ROLES = [
+  'ADMIN',
+  'ACADEMIC',
+  'SECRETARY',
+  'SUPER_ADMIN',
+  'ACADEMIC_ADMIN',
+  'DEPT_SECRETARY'
+]
+
 const routes: RouteRecordRaw[] = [
   {
     path: '/login',
@@ -57,6 +66,56 @@ const routes: RouteRecordRaw[] = [
     ]
   },
   {
+    path: '/admin',
+    component: () => import('@/layouts/AdminLayout.vue'),
+    redirect: '/admin/base/org',
+    meta: { roles: ADMIN_ROLES },
+    children: [
+      {
+        path: 'base/org',
+        name: 'AdminOrg',
+        component: () => import('@/views/admin/OrgView.vue'),
+        meta: { title: '组织架构', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'base/terms',
+        name: 'AdminTerms',
+        component: () => import('@/views/admin/TermsView.vue'),
+        meta: { title: '学期与校历', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'base/courses',
+        name: 'AdminCourses',
+        component: () => import('@/views/admin/CoursesView.vue'),
+        meta: { title: '课程管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'base/classrooms',
+        name: 'AdminClassrooms',
+        component: () => import('@/views/admin/ClassroomsView.vue'),
+        meta: { title: '教室管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'base/teachers',
+        name: 'AdminTeachers',
+        component: () => import('@/views/admin/TeachersView.vue'),
+        meta: { title: '教师管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'plans',
+        name: 'AdminPlans',
+        component: () => import('@/views/admin/PlansView.vue'),
+        meta: { title: '培养方案', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'plans/:id',
+        name: 'AdminPlanEditor',
+        component: () => import('@/views/admin/PlanEditorView.vue'),
+        meta: { title: '方案编辑', roles: ADMIN_ROLES }
+      }
+    ]
+  },
+  {
     path: '/:pathMatch(.*)*',
     redirect: '/portal/profile'
   }
@@ -97,9 +156,11 @@ router.beforeEach(async (to) => {
   return true
 })
 
+/** 登录后的默认首页：学生/教师进门户，管理角色进管理端。 */
 export function defaultRouteFor(userType: string): string {
   if (userType === 'TEACHER') return '/portal/teacher-home'
   if (userType === 'STUDENT') return '/portal/profile'
+  if (ADMIN_ROLES.includes(userType)) return '/admin/base/org'
   return '/portal/forbidden'
 }
 
