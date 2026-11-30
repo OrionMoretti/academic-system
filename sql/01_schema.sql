@@ -1745,6 +1745,8 @@ CREATE TABLE `exam_special_apply` (
   `exam_id` BIGINT COMMENT '安排后的考试',
   `apply_time` DATETIME NOT NULL COMMENT '申请时间',
   `audit_time` DATETIME COMMENT '审核时间',
+  `audit_by` BIGINT NULL COMMENT '审核人',
+  `audit_comment` VARCHAR(500) NULL COMMENT '审核意见',
   `finish_time` DATETIME COMMENT '办结时间',
   `remark` VARCHAR(500) COMMENT '备注',
   UNIQUE KEY `uk_exam_special_apply_apply_no` (`apply_no`),
