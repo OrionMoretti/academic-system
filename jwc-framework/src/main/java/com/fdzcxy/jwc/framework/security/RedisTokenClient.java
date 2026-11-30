@@ -52,6 +52,14 @@ public class RedisTokenClient {
         execute("DEL", key);
     }
 
+    /**
+     * 执行任意 RESP 命令（模块 4 选课余量 Lua 预扣使用）。
+     * 只供框架内轻量场景使用，不应在业务代码中拼接用户输入。
+     */
+    public String command(String... args) throws IOException {
+        return execute(args);
+    }
+
     private String execute(String... command) throws IOException {
         try (Socket socket = new Socket()) {
             socket.connect(new InetSocketAddress(properties.getHost(), properties.getPort()),
