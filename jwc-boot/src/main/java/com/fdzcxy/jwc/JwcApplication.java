@@ -1,0 +1,22 @@
+package com.fdzcxy.jwc;
+
+import org.mybatis.spring.annotation.MapperScan;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.ConfigurationPropertiesScan;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+/**
+ * 福州大学至诚学院教务管理系统启动类。
+ * 模块化单体：system / workflow / academic 三个业务模块由 boot 聚合启动。
+ */
+@SpringBootApplication
+@ConfigurationPropertiesScan
+@EnableScheduling
+@MapperScan({"com.fdzcxy.jwc.system.mapper", "com.fdzcxy.jwc.academic.mapper"})
+public class JwcApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(JwcApplication.class, args);
+    }
+}
