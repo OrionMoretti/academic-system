@@ -33,6 +33,13 @@ jwc:
     secret: ${JWT_SECRET:fdzcxy-jwc-graduation-project-2026-secret-key-please-change}
     expire-seconds: 28800
     issuer: fdzcxy-jwc
+  redis:
+    enabled: ${JWC_REDIS_ENABLED:true}
+    host: ${REDIS_HOST:127.0.0.1}
+    port: ${REDIS_PORT:6379}
+    timeout-millis: 800
+    password: ${REDIS_PASSWORD:}
+    database: ${REDIS_DATABASE:0}
 
 springdoc:
   api-docs:
