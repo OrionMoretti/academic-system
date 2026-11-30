@@ -52,6 +52,40 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '学业进度', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/enrollment',
+        redirect: '/portal/enrollment/select'
+      },
+      {
+        path: 'portal/enrollment/select',
+        name: 'EnrollmentSelect',
+        component: () => import('@/views/portal/enrollment/SelectView.vue'),
+        meta: { title: '选课中心', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/enrollment/my',
+        name: 'EnrollmentMySelections',
+        component: () => import('@/views/portal/enrollment/MySelectionsView.vue'),
+        meta: { title: '我的选课', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/enrollment/timetable',
+        name: 'EnrollmentTimetable',
+        component: () => import('@/views/portal/enrollment/TimetableView.vue'),
+        meta: { title: '我的课表', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/enrollment/retake',
+        name: 'EnrollmentRetake',
+        component: () => import('@/views/portal/enrollment/RetakeView.vue'),
+        meta: { title: '重修申请', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/enrollment/fees',
+        name: 'EnrollmentFees',
+        component: () => import('@/views/portal/enrollment/EnrollmentFeesView.vue'),
+        meta: { title: '账单教材', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -142,6 +176,42 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminTeachingBorrows',
         component: () => import('@/views/admin/teaching/BorrowsView.vue'),
         meta: { title: '教室借用', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'enrollment/rounds',
+        name: 'AdminEnrollmentRounds',
+        component: () => import('@/views/admin/enrollment/RoundsView.vue'),
+        meta: { title: '选课轮次', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'enrollment/monitor',
+        name: 'AdminEnrollmentMonitor',
+        component: () => import('@/views/admin/enrollment/MonitorView.vue'),
+        meta: { title: '选课监控', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'enrollment/lottery',
+        name: 'AdminEnrollmentLottery',
+        component: () => import('@/views/admin/enrollment/LotteryView.vue'),
+        meta: { title: '抽签管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'enrollment/withdraws',
+        name: 'AdminEnrollmentWithdraws',
+        component: () => import('@/views/admin/enrollment/WithdrawsView.vue'),
+        meta: { title: '退选审批', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'enrollment/fees',
+        name: 'AdminEnrollmentFees',
+        component: () => import('@/views/admin/enrollment/FeesView.vue'),
+        meta: { title: '收费管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'enrollment/textbooks',
+        name: 'AdminEnrollmentTextbooks',
+        component: () => import('@/views/admin/enrollment/TextbooksView.vue'),
+        meta: { title: '教材订单', roles: ADMIN_ROLES }
       },
       {
         path: 'plans',

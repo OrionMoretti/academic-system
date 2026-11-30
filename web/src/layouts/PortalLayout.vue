@@ -67,9 +67,13 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
+  Calendar,
   Collection,
+  List,
   Notebook,
   Reading,
+  Refresh,
+  Search,
   SwitchButton,
   Tickets,
   TrendCharts,
@@ -96,7 +100,12 @@ const menuItems = computed(() => {
       { path: '/portal/profile', title: '个人信息', icon: User },
       { path: '/portal/program', title: '培养计划', icon: Reading },
       { path: '/portal/credit-ledger', title: '学分账本', icon: Wallet },
-      { path: '/portal/study-progress', title: '学业进度', icon: TrendCharts }
+      { path: '/portal/study-progress', title: '学业进度', icon: TrendCharts },
+      { path: '/portal/enrollment/select', title: '选课中心', icon: Search },
+      { path: '/portal/enrollment/my', title: '我的选课', icon: List },
+      { path: '/portal/enrollment/timetable', title: '我的课表', icon: Calendar },
+      { path: '/portal/enrollment/retake', title: '重修申请', icon: Refresh },
+      { path: '/portal/enrollment/fees', title: '账单教材', icon: Wallet }
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]

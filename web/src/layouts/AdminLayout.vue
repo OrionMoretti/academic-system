@@ -28,6 +28,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="选课管理">
+          <el-menu-item v-for="item in enrollmentItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -73,8 +79,12 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
+  Box,
   Calendar,
+  Checked,
+  Coin,
   Collection,
+  DataAnalysis,
   Document,
   House,
   Memo,
@@ -82,6 +92,7 @@ import {
   Reading,
   SwitchButton,
   Tickets,
+  Trophy,
   User
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
@@ -105,6 +116,15 @@ const teachingItems = [
   { path: '/admin/teaching/schedule', title: '排课工作台', icon: Calendar },
   { path: '/admin/teaching/adjusts', title: '调停课管理', icon: Memo },
   { path: '/admin/teaching/borrows', title: '教室借用', icon: Tickets }
+]
+
+const enrollmentItems = [
+  { path: '/admin/enrollment/rounds', title: '选课轮次', icon: Calendar },
+  { path: '/admin/enrollment/monitor', title: '选课监控', icon: DataAnalysis },
+  { path: '/admin/enrollment/lottery', title: '抽签管理', icon: Trophy },
+  { path: '/admin/enrollment/withdraws', title: '退选审批', icon: Checked },
+  { path: '/admin/enrollment/fees', title: '收费管理', icon: Coin },
+  { path: '/admin/enrollment/textbooks', title: '教材订单', icon: Box }
 ]
 
 const roleLabel = computed(() => {
