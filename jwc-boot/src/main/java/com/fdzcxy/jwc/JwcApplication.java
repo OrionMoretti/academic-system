@@ -16,7 +16,8 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @MapperScan({"com.fdzcxy.jwc.system.mapper", "com.fdzcxy.jwc.academic.mapper",
         "com.fdzcxy.jwc.academic.basedata.mapper", "com.fdzcxy.jwc.academic.plan.mapper",
         "com.fdzcxy.jwc.academic.teaching.mapper",
-        "com.fdzcxy.jwc.academic.grade.mapper", "com.fdzcxy.jwc.academic.exam.mapper"})
+        "com.fdzcxy.jwc.academic.grade.mapper", "com.fdzcxy.jwc.academic.exam.mapper",
+        "com.fdzcxy.jwc.academic.competition.mapper"})
 public class JwcApplication {
 
     public static void main(String[] args) {
