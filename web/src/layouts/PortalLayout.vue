@@ -68,8 +68,13 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
   Calendar,
+  ChatDotRound,
   Collection,
+  DataLine,
+  Document,
+  EditPen,
   List,
+  Medal,
   Notebook,
   Reading,
   Refresh,
@@ -92,6 +97,8 @@ const menuItems = computed(() => {
       { path: '/portal/profile', title: '个人信息', icon: User },
       { path: '/portal/teacher-home', title: '我的课程', icon: Notebook },
       { path: '/portal/teacher/classes', title: '我的教学班', icon: Collection },
+      { path: '/portal/teacher/grades', title: '成绩录入', icon: EditPen },
+      { path: '/portal/teacher/eval-results', title: '评教结果', icon: DataLine },
       { path: '/portal/teacher/applies', title: '我的教学申请', icon: Tickets }
     ]
   }
@@ -105,7 +112,10 @@ const menuItems = computed(() => {
       { path: '/portal/enrollment/my', title: '我的选课', icon: List },
       { path: '/portal/enrollment/timetable', title: '我的课表', icon: Calendar },
       { path: '/portal/enrollment/retake', title: '重修申请', icon: Refresh },
-      { path: '/portal/enrollment/fees', title: '账单教材', icon: Wallet }
+      { path: '/portal/enrollment/fees', title: '账单教材', icon: Wallet },
+      { path: '/portal/grades', title: '我的成绩', icon: Medal },
+      { path: '/portal/grades/detail', title: '成绩明细', icon: Document },
+      { path: '/portal/eval', title: '我的评教', icon: ChatDotRound }
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]

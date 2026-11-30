@@ -86,6 +86,24 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '账单教材', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/grades',
+        name: 'MyGrades',
+        component: () => import('@/views/portal/grade/MyGradesView.vue'),
+        meta: { title: '我的成绩', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/grades/detail',
+        name: 'MyGradeDetail',
+        component: () => import('@/views/portal/grade/GradeDetailView.vue'),
+        meta: { title: '成绩明细', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/eval',
+        name: 'MyEval',
+        component: () => import('@/views/portal/grade/MyEvalView.vue'),
+        meta: { title: '我的评教', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -102,6 +120,18 @@ const routes: RouteRecordRaw[] = [
         name: 'TeacherApplies',
         component: () => import('@/views/portal/teacher/TeacherAppliesView.vue'),
         meta: { title: '我的教学申请', roles: ['TEACHER'] }
+      },
+      {
+        path: 'portal/teacher/grades',
+        name: 'TeacherGradeEntry',
+        component: () => import('@/views/portal/teacher/MyGradeEntryView.vue'),
+        meta: { title: '我的课程成绩录入', roles: ['TEACHER'] }
+      },
+      {
+        path: 'portal/teacher/eval-results',
+        name: 'TeacherEvalResults',
+        component: () => import('@/views/portal/teacher/MyEvalResultView.vue'),
+        meta: { title: '我的评教结果', roles: ['TEACHER'] }
       },
       {
         path: 'portal/forbidden',
@@ -212,6 +242,30 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminEnrollmentTextbooks',
         component: () => import('@/views/admin/enrollment/TextbooksView.vue'),
         meta: { title: '教材订单', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'grades/entry',
+        name: 'AdminGradeEntry',
+        component: () => import('@/views/admin/grade/EntryView.vue'),
+        meta: { title: '成绩录入管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'grades/audit',
+        name: 'AdminGradeAudit',
+        component: () => import('@/views/admin/grade/AuditView.vue'),
+        meta: { title: '成绩审核', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'grades/change',
+        name: 'AdminGradeChange',
+        component: () => import('@/views/admin/grade/ChangeView.vue'),
+        meta: { title: '成绩修改申请', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'eval/manage',
+        name: 'AdminEvalManage',
+        component: () => import('@/views/admin/grade/EvalManageView.vue'),
+        meta: { title: '评教管理', roles: ADMIN_ROLES }
       },
       {
         path: 'plans',

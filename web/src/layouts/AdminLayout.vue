@@ -34,6 +34,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+      <el-menu-item-group title="成绩与评教">
+          <el-menu-item v-for="item in gradeItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -86,6 +92,9 @@ import {
   Collection,
   DataAnalysis,
   Document,
+  DocumentChecked,
+  Edit,
+  EditPen,
   House,
   Memo,
   OfficeBuilding,
@@ -125,6 +134,13 @@ const enrollmentItems = [
   { path: '/admin/enrollment/withdraws', title: '退选审批', icon: Checked },
   { path: '/admin/enrollment/fees', title: '收费管理', icon: Coin },
   { path: '/admin/enrollment/textbooks', title: '教材订单', icon: Box }
+]
+
+const gradeItems = [
+  { path: '/admin/grades/entry', title: '成绩录入管理', icon: EditPen },
+  { path: '/admin/grades/audit', title: '成绩审核', icon: Checked },
+  { path: '/admin/grades/change', title: '成绩修改申请', icon: Edit },
+  { path: '/admin/eval/manage', title: '评教管理', icon: DocumentChecked }
 ]
 
 const roleLabel = computed(() => {
