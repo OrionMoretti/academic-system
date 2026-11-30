@@ -12,6 +12,10 @@ export default defineConfig({
   },
   server: {
     port: 5173,
+    watch: {
+      // 编辑器原子写入会在源码目录留下临时目录，Windows 下 Vite 监听它可能 EBUSY 崩溃。
+      ignored: ['**/*.tmpdir/**', '**/.tmp/**', '**/dist/**']
+    },
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:8080',

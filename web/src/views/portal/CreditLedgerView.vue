@@ -1,6 +1,11 @@
 <template>
   <div class="page-container" v-loading="loading">
-    <h2 class="page-title">学分账本</h2>
+    <div class="page-heading">
+      <div>
+        <h2 class="page-title">学分账本</h2>
+        <p class="page-subtitle">按六大课程类别核算已修、在修、认定与缺口学分。</p>
+      </div>
+    </div>
 
     <template v-if="ledger">
       <div class="summary-grid">
@@ -39,7 +44,9 @@
         </template>
         <el-table :data="ledger.categories" border stripe size="small">
           <el-table-column prop="categoryName" label="课程类别" min-width="220" show-overflow-tooltip />
-          <el-table-column prop="categoryType" label="类别属性" width="120" align="center" />
+          <el-table-column label="类别属性" width="130" align="center">
+            <template #default="{ row }">{{ labelOf(CATEGORY_TYPE_LABELS, row.categoryType) }}</template>
+          </el-table-column>
           <el-table-column prop="requiredCredits" label="要求学分" width="100" align="center" />
           <el-table-column prop="earnedCredits" label="已修学分" width="100" align="center" />
           <el-table-column prop="studyingCredits" label="在修学分" width="100" align="center" />
@@ -119,6 +126,7 @@
 import { onMounted, ref } from 'vue'
 import { fetchCreditLedger, fetchCreditSummary, fetchPublicElective } from '@/api/portal'
 import type { CreditLedger, CreditSummary, PublicElective } from '@/api/types'
+import { CATEGORY_TYPE_LABELS, labelOf } from '@/utils/labels'
 
 const loading = ref(false)
 const ledger = ref<CreditLedger | null>(null)

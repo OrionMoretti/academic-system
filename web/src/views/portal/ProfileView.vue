@@ -1,6 +1,11 @@
 <template>
   <div class="page-container" v-loading="loading">
-    <h2 class="page-title">个人信息</h2>
+    <div class="page-heading">
+      <div>
+        <h2 class="page-title">个人信息</h2>
+        <p class="page-subtitle">查看学籍档案、培养关系与联系方式，数据以教务系统为准。</p>
+      </div>
+    </div>
 
     <el-empty v-if="!profile" description="未查询到个人信息" />
 
@@ -9,7 +14,7 @@
         <template #header>
           <div class="card-header">
             <span>基本信息</span>
-            <el-button v-if="profile.student" type="primary" plain size="small" @click="openContact">
+            <el-button v-if="profile.student" type="primary" size="small" @click="openContact">
               修改联系方式
             </el-button>
           </div>
@@ -33,8 +38,8 @@
           <el-descriptions-item label="专业方向">{{ profile.student.directionName || '无' }}</el-descriptions-item>
           <el-descriptions-item label="班级">{{ profile.student.className }}</el-descriptions-item>
           <el-descriptions-item label="年级">{{ profile.student.gradeYear }} 级</el-descriptions-item>
-          <el-descriptions-item label="学习形式">{{ profile.student.studyForm }}</el-descriptions-item>
-          <el-descriptions-item label="学籍状态">{{ profile.student.studyStatus }}</el-descriptions-item>
+          <el-descriptions-item label="学习形式">{{ labelOf(STUDY_FORM_LABELS, profile.student.studyForm) }}</el-descriptions-item>
+          <el-descriptions-item label="学籍状态">{{ labelOf(STUDENT_STATUS_LABELS, profile.student.studyStatus) }}</el-descriptions-item>
           <el-descriptions-item label="入学日期">{{ profile.student.enrollmentDate }}</el-descriptions-item>
           <el-descriptions-item label="预计毕业">{{ profile.student.expectedGraduationDate }}</el-descriptions-item>
           <el-descriptions-item label="最长学习年限">{{ profile.student.maxStudyEndDate }}</el-descriptions-item>
@@ -54,7 +59,7 @@
           <el-descriptions-item label="院系">{{ profile.teacher.deptName }}</el-descriptions-item>
           <el-descriptions-item label="职称">{{ profile.teacher.title || '未填写' }}</el-descriptions-item>
           <el-descriptions-item label="学位">{{ profile.teacher.degree || '未填写' }}</el-descriptions-item>
-          <el-descriptions-item label="教师类型">{{ profile.teacher.teacherType || '未填写' }}</el-descriptions-item>
+          <el-descriptions-item label="教师类型">{{ labelOf(TEACHER_TYPE_LABELS, profile.teacher.teacherType) }}</el-descriptions-item>
           <el-descriptions-item label="入职日期">{{ profile.teacher.hireDate || '未填写' }}</el-descriptions-item>
           <el-descriptions-item label="手机号">{{ profile.teacher.phone || '未填写' }}</el-descriptions-item>
           <el-descriptions-item label="邮箱">{{ profile.teacher.email || '未填写' }}</el-descriptions-item>
@@ -87,6 +92,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { fetchProfile, updateContact } from '@/api/portal'
 import type { ContactForm, Profile } from '@/api/types'
+import { labelOf, STUDENT_STATUS_LABELS, STUDY_FORM_LABELS, TEACHER_TYPE_LABELS } from '@/utils/labels'
 
 const loading = ref(false)
 const saving = ref(false)
@@ -154,23 +160,33 @@ onMounted(loadProfile)
 .profile-head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid rgba(47, 107, 255, 0.1);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(20, 184, 212, 0.12), transparent 38%),
+    linear-gradient(135deg, rgba(47, 107, 255, 0.1), rgba(255, 255, 255, 0.7));
 }
 
 .profile-avatar {
-  background: #409eff;
+  flex: 0 0 auto;
+  border: 3px solid #fff;
+  background: linear-gradient(135deg, var(--jwc-brand), var(--jwc-cyan));
   color: #fff;
   font-size: 24px;
+  box-shadow: 0 12px 26px rgba(47, 107, 255, 0.22);
 }
 
 .profile-name {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
+  color: var(--jwc-ink);
+  font-size: 21px;
+  font-weight: 700;
 }
 
 .desc {

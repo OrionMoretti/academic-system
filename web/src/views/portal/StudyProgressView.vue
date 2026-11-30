@@ -1,6 +1,11 @@
 <template>
   <div class="page-container" v-loading="loading">
-    <h2 class="page-title">学业进度</h2>
+    <div class="page-heading">
+      <div>
+        <h2 class="page-title">学业进度</h2>
+        <p class="page-subtitle">GPA、学期趋势与学业预警集中查看，帮助及时调整修读计划。</p>
+      </div>
+    </div>
 
     <template v-if="progress">
       <el-alert
@@ -37,7 +42,7 @@
         <div class="summary-item">
           <div class="label">当前学期 GPA</div>
           <div class="value primary">{{ displayGpa(progress.termGpa) }}</div>
-          <div class="muted">{{ progress.currentTermName }} · {{ progress.termCredits }} 学分</div>
+          <div class="muted">{{ progress.termGpa ? `${progress.currentTermName} · ${progress.termCredits} 学分` : `${progress.currentTermName} · 暂无已发布成绩` }}</div>
         </div>
         <div class="summary-item">
           <div class="label">累计 GPA</div>
@@ -51,7 +56,7 @@
         </div>
         <div class="summary-item">
           <div class="label">学籍状态</div>
-          <div class="value">{{ progress.studyStatus }}</div>
+          <div class="value">{{ labelOf(STUDENT_STATUS_LABELS, progress.studyStatus) }}</div>
           <div class="muted">数据来自学籍档案</div>
         </div>
       </div>
@@ -91,6 +96,7 @@ import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import * as echarts from 'echarts'
 import { fetchStudyProgress } from '@/api/portal'
 import type { StudyProgress } from '@/api/types'
+import { labelOf, STUDENT_STATUS_LABELS } from '@/utils/labels'
 
 const loading = ref(false)
 const progress = ref<StudyProgress | null>(null)
@@ -109,29 +115,50 @@ function renderChart() {
   }
   const history = progress.value.termHistory
   chart.setOption({
-    grid: { left: 40, right: 20, top: 30, bottom: 40 },
-    tooltip: { trigger: 'axis' },
+    grid: { left: 48, right: 24, top: 36, bottom: 40 },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: 'rgba(255, 255, 255, 0.96)',
+      borderColor: 'rgba(24, 47, 92, 0.08)',
+      textStyle: { color: '#24324d' },
+      extraCssText: 'box-shadow: 0 12px 30px rgba(20, 33, 61, 0.12); border-radius: 10px;'
+    },
     xAxis: {
       type: 'category',
       data: history.map((item) => item.termName),
-      axisLabel: { color: '#606266' }
+      axisLine: { lineStyle: { color: '#dbe4f5' } },
+      axisTick: { show: false },
+      axisLabel: { color: '#6b7a99' }
     },
     yAxis: {
       type: 'value',
       min: 0,
       max: 5,
       name: 'GPA',
-      splitLine: { lineStyle: { color: '#ebeef5' } }
+      nameTextStyle: { color: '#8a99b5' },
+      axisLabel: { color: '#8a99b5' },
+      splitLine: { lineStyle: { color: '#eef2f8' } }
     },
     series: [
       {
         name: '学期 GPA',
         type: 'line',
         smooth: true,
+        symbol: 'circle',
         symbolSize: 8,
         data: history.map((item) => Number(item.gpa)),
-        itemStyle: { color: '#409eff' },
-        areaStyle: { color: 'rgba(64, 158, 255, 0.12)' }
+        lineStyle: { width: 3, color: '#2f6bff' },
+        itemStyle: {
+          color: '#ffffff',
+          borderColor: '#2f6bff',
+          borderWidth: 2
+        },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(47, 107, 255, 0.24)' },
+            { offset: 1, color: 'rgba(47, 107, 255, 0.01)' }
+          ])
+        }
       }
     ]
   })

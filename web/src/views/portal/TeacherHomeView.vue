@@ -1,6 +1,11 @@
 <template>
   <div class="page-container" v-loading="loading">
-    <h2 class="page-title">我的课程</h2>
+    <div class="page-heading">
+      <div>
+        <h2 class="page-title">我的课程</h2>
+        <p class="page-subtitle">当前学期教学班、选课人数与课表安排。</p>
+      </div>
+    </div>
 
     <el-empty v-if="!loading && !home" description="未查询到教师档案或当前学期任课信息" />
 
@@ -74,17 +79,21 @@
               </div>
             </template>
           </el-table-column>
-          <el-table-column prop="classCode" label="教学班号" width="130" />
-          <el-table-column prop="className" label="教学班名称" min-width="200" show-overflow-tooltip />
-          <el-table-column prop="courseCode" label="课程号" width="120" />
-          <el-table-column prop="courseName" label="课程名称" min-width="180" show-overflow-tooltip />
-          <el-table-column prop="classType" label="类型" width="90" align="center" />
-          <el-table-column prop="credit" label="学分" width="80" align="center" />
-          <el-table-column prop="totalHours" label="学时" width="80" align="center" />
-          <el-table-column label="选课/容量" width="110" align="center">
+          <el-table-column prop="classCode" label="教学班号" width="120" />
+          <el-table-column prop="className" label="教学班名称" min-width="170" show-overflow-tooltip />
+          <el-table-column prop="courseCode" label="课程号" width="110" />
+          <el-table-column prop="courseName" label="课程名称" min-width="160" show-overflow-tooltip />
+          <el-table-column label="类型" width="80" align="center">
+            <template #default="{ row }">{{ labelOf(CLASS_TYPE_LABELS, row.classType) }}</template>
+          </el-table-column>
+          <el-table-column prop="credit" label="学分" width="70" align="center" />
+          <el-table-column prop="totalHours" label="学时" width="70" align="center" />
+          <el-table-column label="选课/容量" width="100" align="center">
             <template #default="{ row }">{{ row.selectedCount }} / {{ row.capacity }}</template>
           </el-table-column>
-          <el-table-column prop="teacherRole" label="任课角色" width="100" align="center" />
+          <el-table-column label="任课角色" width="90" align="center">
+            <template #default="{ row }">{{ labelOf(TEACHER_ROLE_LABELS, row.teacherRole) }}</template>
+          </el-table-column>
           <template #empty>
             <el-empty description="当前学期暂无教学班" :image-size="60" />
           </template>
@@ -98,6 +107,7 @@
 import { onMounted, ref } from 'vue'
 import { fetchTeacherHome } from '@/api/portal'
 import type { TeacherHome } from '@/api/types'
+import { CLASS_TYPE_LABELS, labelOf, TEACHER_ROLE_LABELS } from '@/utils/labels'
 
 const loading = ref(false)
 const home = ref<TeacherHome | null>(null)
@@ -128,14 +138,23 @@ onMounted(loadData)
 .teacher-head {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 20px;
+  gap: 18px;
+  margin-bottom: 24px;
+  padding: 22px;
+  border: 1px solid rgba(47, 107, 255, 0.1);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 92% 0%, rgba(20, 184, 212, 0.12), transparent 38%),
+    linear-gradient(135deg, rgba(47, 107, 255, 0.1), rgba(255, 255, 255, 0.7));
 }
 
 .teacher-avatar {
-  background: #67c23a;
+  flex: 0 0 auto;
+  border: 3px solid #fff;
+  background: linear-gradient(135deg, #0f9f6e, var(--jwc-cyan));
   color: #fff;
   font-size: 24px;
+  box-shadow: 0 12px 26px rgba(15, 159, 110, 0.18);
 }
 
 .teacher-info {
@@ -148,12 +167,13 @@ onMounted(loadData)
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 20px;
-  font-weight: 600;
+  color: var(--jwc-ink);
+  font-size: 21px;
+  font-weight: 700;
 }
 
 .schedule-panel {
-  padding: 10px 24px;
-  background: #fafafa;
+  padding: 14px 24px;
+  background: #f7f9ff;
 }
 </style>

@@ -1,6 +1,11 @@
 <template>
   <div class="page-container" v-loading="loading">
-    <h2 class="page-title">培养计划</h2>
+    <div class="page-heading">
+      <div>
+        <h2 class="page-title">培养计划</h2>
+        <p class="page-subtitle">按学期查看应修课程、学分要求与当前修读状态。</p>
+      </div>
+    </div>
 
     <el-empty v-if="!loading && !program" description="未查询到培养方案，请联系教学秘书" />
 
@@ -56,8 +61,12 @@
               <el-table-column prop="categoryName" label="课程类别" min-width="160" show-overflow-tooltip />
               <el-table-column prop="credit" label="学分" width="80" align="center" />
               <el-table-column prop="totalHours" label="学时" width="80" align="center" />
-              <el-table-column prop="assessType" label="考核方式" width="100" align="center" />
-              <el-table-column prop="courseAttr" label="修读属性" width="100" align="center" />
+              <el-table-column label="考核方式" width="100" align="center">
+                <template #default="{ row }">{{ labelOf(ASSESS_TYPE_LABELS, row.assessType) }}</template>
+              </el-table-column>
+              <el-table-column label="修读属性" width="110" align="center">
+                <template #default="{ row }">{{ labelOf(COURSE_ATTR_LABELS, row.courseAttr) }}</template>
+              </el-table-column>
               <el-table-column label="修读状态" width="100" align="center">
                 <template #default="{ row }">
                   <el-tag :type="statusType(row.studyStatus)" size="small">
@@ -80,6 +89,7 @@
 import { onMounted, ref } from 'vue'
 import { fetchProgram } from '@/api/portal'
 import type { Program } from '@/api/types'
+import { ASSESS_TYPE_LABELS, COURSE_ATTR_LABELS, labelOf } from '@/utils/labels'
 
 const loading = ref(false)
 const program = ref<Program | null>(null)
@@ -135,12 +145,14 @@ onMounted(loadProgram)
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 22px;
+  padding: 2px 2px 4px;
 }
 
 .program-name {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 6px;
+  margin-bottom: 7px;
+  color: var(--jwc-ink);
+  font-size: 20px;
+  font-weight: 700;
 }
 </style>
