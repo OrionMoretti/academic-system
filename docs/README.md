@@ -92,7 +92,7 @@
 | 前端 | ECharts | 5.5.1 |
 | 测试 | JMeter | 5.6.3 |
 
-> 上表是设计目标版本。本机为离线环境，实际使用的是本地 Maven 缓存中真实存在的版本：Spring Boot 3.2.5、MyBatis-Plus 3.5.17、JJWT 0.12.5、springdoc 2.3.0（替代 Knife4j）、JDK 21 编译 release 17；Redis 在 WSL2 Ubuntu 中实测 8.0.5，`TokenStore` 通过 JDK Socket 实现最小 RESP 客户端接入，Redis 不可用时自动降级为进程内 Map。详见 [08-模块1-启动与自测.md](./08-模块1-启动与自测.md) 第 1.3 节。
+> 上表是设计目标版本。本机实际使用的是本地 Maven 缓存与已联网补齐的版本：Spring Boot 3.2.5、MyBatis-Plus 3.5.17、JJWT 0.12.5、Knife4j 4.5.0（底层 springdoc 2.3.0）、JDK 21 编译 release 17；Redis 在 WSL2 Ubuntu 中实测 8.0.5，`TokenStore` 通过 JDK Socket 实现最小 RESP 客户端接入，Redis 不可用时自动降级为进程内 Map。详见 [08-模块1-启动与自测.md](./08-模块1-启动与自测.md) 第 1.3 节。
 
 ---
 
