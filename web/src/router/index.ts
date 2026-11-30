@@ -116,6 +116,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '统考成绩', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/competitions',
+        name: 'CompetitionList',
+        component: () => import('@/views/portal/competition/CompetitionListView.vue'),
+        meta: { title: '竞赛报名', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/competitions/my',
+        name: 'MyCompetitions',
+        component: () => import('@/views/portal/competition/MyCompetitionView.vue'),
+        meta: { title: '我的竞赛', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -320,6 +332,30 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminPlanEditor',
         component: () => import('@/views/admin/PlanEditorView.vue'),
         meta: { title: '方案编辑', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'competitions',
+        name: 'AdminCompetitions',
+        component: () => import('@/views/admin/competition/CompetitionManageView.vue'),
+        meta: { title: '竞赛管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'competitions/registrations',
+        name: 'AdminCompetitionRegistrations',
+        component: () => import('@/views/admin/competition/RegistrationAuditView.vue'),
+        meta: { title: '竞赛报名审核', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'competitions/awards',
+        name: 'AdminCompetitionAwards',
+        component: () => import('@/views/admin/competition/AwardManageView.vue'),
+        meta: { title: '获奖与学分', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'competitions/rules',
+        name: 'AdminCompetitionRules',
+        component: () => import('@/views/admin/competition/CreditRuleView.vue'),
+        meta: { title: '竞赛学分规则', roles: ADMIN_ROLES }
       }
     ]
   },

@@ -46,6 +46,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="竞赛管理">
+          <el-menu-item v-for="item in competitionItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -102,6 +108,7 @@ import {
   Edit,
   EditPen,
   House,
+  Medal,
   Memo,
   OfficeBuilding,
   Reading,
@@ -155,6 +162,14 @@ const examItems = [
   { path: '/admin/exams/specials', title: '补缓考管理', icon: Tickets },
   { path: '/admin/exams/unified', title: '统考成绩', icon: DocumentChecked },
   { path: '/admin/exams/statistics', title: '考试统计', icon: DataAnalysis }
+]
+
+/** 竞赛管理菜单：竞赛项目、报名审核、获奖与学分、学分规则 */
+const competitionItems = [
+  { path: '/admin/competitions', title: '竞赛管理', icon: Trophy },
+  { path: '/admin/competitions/registrations', title: '报名审核', icon: Checked },
+  { path: '/admin/competitions/awards', title: '获奖与学分', icon: Medal },
+  { path: '/admin/competitions/rules', title: '学分规则', icon: DataAnalysis }
 ]
 
 const roleLabel = computed(() => {

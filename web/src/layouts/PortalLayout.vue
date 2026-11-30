@@ -82,6 +82,7 @@ import {
   SwitchButton,
   Tickets,
   TrendCharts,
+  Trophy,
   User,
   Wallet
 } from '@element-plus/icons-vue'
@@ -118,7 +119,9 @@ const menuItems = computed(() => {
       { path: '/portal/grades/detail', title: '成绩明细', icon: Document },
       { path: '/portal/eval', title: '我的评教', icon: ChatDotRound },
       { path: '/portal/exams', title: '我的考试', icon: Calendar },
-      { path: '/portal/exams/unified', title: '统考成绩', icon: Medal }
+      { path: '/portal/exams/unified', title: '统考成绩', icon: Medal },
+      { path: '/portal/competitions', title: '竞赛报名', icon: Trophy },
+      { path: '/portal/competitions/my', title: '我的竞赛', icon: Medal }
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]
