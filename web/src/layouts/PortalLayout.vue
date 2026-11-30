@@ -67,9 +67,11 @@ import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
+  Collection,
   Notebook,
   Reading,
   SwitchButton,
+  Tickets,
   TrendCharts,
   User,
   Wallet
@@ -84,7 +86,9 @@ const menuItems = computed(() => {
   if (auth.isTeacher) {
     return [
       { path: '/portal/profile', title: '个人信息', icon: User },
-      { path: '/portal/teacher-home', title: '我的课程', icon: Notebook }
+      { path: '/portal/teacher-home', title: '我的课程', icon: Notebook },
+      { path: '/portal/teacher/classes', title: '我的教学班', icon: Collection },
+      { path: '/portal/teacher/applies', title: '我的教学申请', icon: Tickets }
     ]
   }
   if (auth.isStudent) {

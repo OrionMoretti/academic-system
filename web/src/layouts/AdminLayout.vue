@@ -9,7 +9,7 @@
         </div>
       </div>
 
-      <div class="menu-caption">教学运行</div>
+      <div class="menu-caption">基础数据</div>
       <el-menu
         :default-active="route.path"
         class="menu"
@@ -22,6 +22,12 @@
           <el-icon><component :is="item.icon" /></el-icon>
           <span>{{ item.title }}</span>
         </el-menu-item>
+        <el-menu-item-group title="教学运行">
+          <el-menu-item v-for="item in teachingItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -68,11 +74,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
   Calendar,
+  Collection,
   Document,
   House,
+  Memo,
   OfficeBuilding,
   Reading,
   SwitchButton,
+  Tickets,
   User
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
@@ -88,6 +97,14 @@ const menuItems = [
   { path: '/admin/base/classrooms', title: '教室管理', icon: House },
   { path: '/admin/base/teachers', title: '教师管理', icon: User },
   { path: '/admin/plans', title: '培养方案', icon: Document }
+]
+
+const teachingItems = [
+  { path: '/admin/teaching/plans', title: '开课计划', icon: Document },
+  { path: '/admin/teaching/classes', title: '教学班管理', icon: Collection },
+  { path: '/admin/teaching/schedule', title: '排课工作台', icon: Calendar },
+  { path: '/admin/teaching/adjusts', title: '调停课管理', icon: Memo },
+  { path: '/admin/teaching/borrows', title: '教室借用', icon: Tickets }
 ]
 
 const roleLabel = computed(() => {
@@ -209,6 +226,14 @@ async function handleLogout() {
   flex: 1;
   padding: 0 12px;
   border-right: none;
+  overflow-y: auto;
+}
+
+.menu :deep(.el-menu-item-group__title) {
+  padding: 14px 14px 6px !important;
+  color: rgba(189, 208, 243, 0.44);
+  font-size: 11px;
+  letter-spacing: 2px;
 }
 
 .menu :deep(.el-menu-item) {

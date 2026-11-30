@@ -58,6 +58,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '我的课程', roles: ['TEACHER'] }
       },
       {
+        path: 'portal/teacher/classes',
+        name: 'TeacherClasses',
+        component: () => import('@/views/portal/teacher/TeacherClassesView.vue'),
+        meta: { title: '我的教学班', roles: ['TEACHER'] }
+      },
+      {
+        path: 'portal/teacher/applies',
+        name: 'TeacherApplies',
+        component: () => import('@/views/portal/teacher/TeacherAppliesView.vue'),
+        meta: { title: '我的教学申请', roles: ['TEACHER'] }
+      },
+      {
         path: 'portal/forbidden',
         name: 'Forbidden',
         component: () => import('@/views/ForbiddenView.vue'),
@@ -100,6 +112,36 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminTeachers',
         component: () => import('@/views/admin/TeachersView.vue'),
         meta: { title: '教师管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'teaching/plans',
+        name: 'AdminTeachingPlans',
+        component: () => import('@/views/admin/teaching/PlansView.vue'),
+        meta: { title: '开课计划', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'teaching/classes',
+        name: 'AdminTeachingClasses',
+        component: () => import('@/views/admin/teaching/ClassesView.vue'),
+        meta: { title: '教学班管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'teaching/schedule',
+        name: 'AdminTeachingSchedule',
+        component: () => import('@/views/admin/teaching/ScheduleView.vue'),
+        meta: { title: '排课工作台', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'teaching/adjusts',
+        name: 'AdminTeachingAdjusts',
+        component: () => import('@/views/admin/teaching/AdjustsView.vue'),
+        meta: { title: '调停课管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'teaching/borrows',
+        name: 'AdminTeachingBorrows',
+        component: () => import('@/views/admin/teaching/BorrowsView.vue'),
+        meta: { title: '教室借用', roles: ADMIN_ROLES }
       },
       {
         path: 'plans',
@@ -158,7 +200,7 @@ router.beforeEach(async (to) => {
 
 /** 登录后的默认首页：学生/教师进门户，管理角色进管理端。 */
 export function defaultRouteFor(userType: string): string {
-  if (userType === 'TEACHER') return '/portal/teacher-home'
+  if (userType === 'TEACHER') return '/portal/teacher/classes'
   if (userType === 'STUDENT') return '/portal/profile'
   if (ADMIN_ROLES.includes(userType)) return '/admin/base/org'
   return '/portal/forbidden'
