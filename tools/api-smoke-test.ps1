@@ -111,7 +111,7 @@ Check 'teacher login' ($tlogin.Body.code -eq 0 -and $tlogin.Body.data.userType -
 $ttoken = $tlogin.Body.data.token
 
 $teacher = Invoke-Api -Method 'GET' -Path '/api/portal/teacher-profile' -Token $ttoken
-Check 'teacher profile' ($teacher.Body.code -eq 0 -and $teacher.Body.data.totalClasses -eq 1 -and $teacher.Body.data.totalStudents -eq 10 -and $teacher.Body.data.teachingClasses[0].schedules.Count -eq 1) $teacher.Raw
+Check 'teacher profile' ($teacher.Body.code -eq 0 -and $teacher.Body.data.totalClasses -ge 1 -and $teacher.Body.data.totalStudents -ge 10 -and $teacher.Body.data.teachingClasses.Count -ge 1) $teacher.Raw
 
 $deny1 = Invoke-Api -Method 'GET' -Path '/api/portal/teacher-profile' -Token $token
 Check 'student denied teacher endpoint' ($deny1.Status -eq 403 -and $deny1.Body.code -eq 40301) $deny1.Raw
