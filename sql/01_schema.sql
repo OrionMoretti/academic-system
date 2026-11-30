@@ -1002,9 +1002,15 @@ CREATE TABLE `teach_schedule` (
   `week_pattern` VARCHAR(50) NOT NULL DEFAULT 'ALL' COMMENT 'ALL 全周 / ODD 单周 / EVEN 双周 / `1-8,10-16` 自定义',
   `schedule_type` VARCHAR(20) NOT NULL DEFAULT 'THEORY' COMMENT 'THEORY / LAB / EXAM',
   `status` TINYINT NOT NULL DEFAULT 1 COMMENT '1 有效 / 0 已调停',
+  `publish_status` VARCHAR(16) NOT NULL DEFAULT 'DRAFT' COMMENT 'DRAFT 草稿 / PUBLISHED 已发布（学生可见）',
+  `publish_time` DATETIME NULL COMMENT '发布时间',
   `adjust_apply_id` BIGINT COMMENT '产生/修改该安排的调课申请',
   `remark` VARCHAR(500) COMMENT '备注',
-  PRIMARY KEY (`id`)
+  PRIMARY KEY (`id`),
+  KEY `idx_schedule_class` (`class_id`),
+  KEY `idx_schedule_room` (`term_id`, `classroom_id`, `time_slot_id`),
+  KEY `idx_schedule_slot` (`term_id`, `time_slot_id`),
+  KEY `idx_schedule_publish` (`term_id`, `publish_status`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='排课结果';
 
 DROP TABLE IF EXISTS `teach_adjust_apply`;
