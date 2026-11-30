@@ -99,6 +99,7 @@ const menuItems = computed(() => {
       { path: '/portal/teacher/classes', title: '我的教学班', icon: Collection },
       { path: '/portal/teacher/grades', title: '成绩录入', icon: EditPen },
       { path: '/portal/teacher/eval-results', title: '评教结果', icon: DataLine },
+      { path: '/portal/teacher/invigilation', title: '我的监考', icon: Calendar },
       { path: '/portal/teacher/applies', title: '我的教学申请', icon: Tickets }
     ]
   }
@@ -115,7 +116,9 @@ const menuItems = computed(() => {
       { path: '/portal/enrollment/fees', title: '账单教材', icon: Wallet },
       { path: '/portal/grades', title: '我的成绩', icon: Medal },
       { path: '/portal/grades/detail', title: '成绩明细', icon: Document },
-      { path: '/portal/eval', title: '我的评教', icon: ChatDotRound }
+      { path: '/portal/eval', title: '我的评教', icon: ChatDotRound },
+      { path: '/portal/exams', title: '我的考试', icon: Calendar },
+      { path: '/portal/exams/unified', title: '统考成绩', icon: Medal }
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]

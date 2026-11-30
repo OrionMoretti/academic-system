@@ -40,6 +40,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="考试与统考">
+          <el-menu-item v-for="item in examItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -141,6 +147,14 @@ const gradeItems = [
   { path: '/admin/grades/audit', title: '成绩审核', icon: Checked },
   { path: '/admin/grades/change', title: '成绩修改申请', icon: Edit },
   { path: '/admin/eval/manage', title: '评教管理', icon: DocumentChecked }
+]
+
+/** 考试与统考菜单：考试安排、补缓考管理、统考成绩、考试统计 */
+const examItems = [
+  { path: '/admin/exams/arrangements', title: '考试安排', icon: Calendar },
+  { path: '/admin/exams/specials', title: '补缓考管理', icon: Tickets },
+  { path: '/admin/exams/unified', title: '统考成绩', icon: DocumentChecked },
+  { path: '/admin/exams/statistics', title: '考试统计', icon: DataAnalysis }
 ]
 
 const roleLabel = computed(() => {

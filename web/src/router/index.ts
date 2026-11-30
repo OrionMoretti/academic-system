@@ -104,6 +104,18 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '我的评教', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/exams',
+        name: 'MyExams',
+        component: () => import('@/views/portal/exam/MyExamsView.vue'),
+        meta: { title: '我的考试', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/exams/unified',
+        name: 'MyUnifiedScores',
+        component: () => import('@/views/portal/exam/MyUnifiedScoresView.vue'),
+        meta: { title: '统考成绩', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -132,6 +144,12 @@ const routes: RouteRecordRaw[] = [
         name: 'TeacherEvalResults',
         component: () => import('@/views/portal/teacher/MyEvalResultView.vue'),
         meta: { title: '我的评教结果', roles: ['TEACHER'] }
+      },
+      {
+        path: 'portal/teacher/invigilation',
+        name: 'TeacherInvigilation',
+        component: () => import('@/views/portal/teacher/MyInvigilationView.vue'),
+        meta: { title: '我的监考', roles: ['TEACHER'] }
       },
       {
         path: 'portal/forbidden',
@@ -266,6 +284,30 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminEvalManage',
         component: () => import('@/views/admin/grade/EvalManageView.vue'),
         meta: { title: '评教管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'exams/arrangements',
+        name: 'AdminExamArrange',
+        component: () => import('@/views/admin/exam/ExamArrangeView.vue'),
+        meta: { title: '考试安排', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'exams/specials',
+        name: 'AdminExamSpecials',
+        component: () => import('@/views/admin/exam/SpecialApplyView.vue'),
+        meta: { title: '补缓考管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'exams/unified',
+        name: 'AdminExamUnified',
+        component: () => import('@/views/admin/exam/UnifiedScoreView.vue'),
+        meta: { title: '统考成绩', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'exams/statistics',
+        name: 'AdminExamStatistics',
+        component: () => import('@/views/admin/exam/ExamStatsView.vue'),
+        meta: { title: '考试统计', roles: ADMIN_ROLES }
       },
       {
         path: 'plans',
