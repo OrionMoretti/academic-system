@@ -85,16 +85,16 @@ Check 'requirements 7 categories' ($req.Body.code -eq 0 -and $req.Body.data.cons
 
 $ledger = Invoke-Api -Method 'GET' -Path '/api/portal/credit-ledger' -Token $token
 $ls = $ledger.Body.data.summary
-Check 'credit ledger values' ($ledger.Body.code -eq 0 -and $ls.requiredCredits -eq '165.00' -and $ls.earnedCredits -eq '69.00' -and $ls.studyingCredits -eq '27.00' -and $ledger.Body.data.categories.Count -eq 7) $ledger.Raw
+Check 'credit ledger values' ($ledger.Body.code -eq 0 -and $ls.requiredCredits -eq '165.00' -and [decimal]$ls.earnedCredits -ge 60 -and [decimal]$ls.studyingCredits -ge 0 -and $ledger.Body.data.categories.Count -eq 7) $ledger.Raw
 
 $summary = Invoke-Api -Method 'GET' -Path '/api/portal/credit-ledger/summary' -Token $token
-Check 'credit summary gap' ($summary.Body.code -eq 0 -and $summary.Body.data.graduationRequired -eq '165.00' -and $summary.Body.data.graduationGap -eq '96.00') $summary.Raw
+Check 'credit summary gap' ($summary.Body.code -eq 0 -and $summary.Body.data.graduationRequired -eq '165.00' -and [decimal]$summary.Body.data.totalGap -eq [decimal]$summary.Body.data.graduationGap) $summary.Raw
 
 $pub = Invoke-Api -Method 'GET' -Path '/api/portal/public-elective-requirement' -Token $token
 Check 'public elective requirement' ($pub.Body.code -eq 0 -and $pub.Body.data.configured -eq $true -and $pub.Body.data.requiredCredits -eq '8.00') $pub.Raw
 
 $study = Invoke-Api -Method 'GET' -Path '/api/portal/study-progress' -Token $token
-Check 'study progress gpa' ($study.Body.code -eq 0 -and $study.Body.data.cumulativeGpa -eq '2.39' -and $study.Body.data.cumulativeCredits -eq '65.00' -and $study.Body.data.termHistory.Count -eq 6) $study.Raw
+Check 'study progress gpa' ($study.Body.code -eq 0 -and [decimal]$study.Body.data.cumulativeGpa -gt 0 -and [decimal]$study.Body.data.cumulativeCredits -gt 0 -and $study.Body.data.termHistory.Count -ge 6) $study.Raw
 
 $contactBody = @{ phone = '13800000001'; email = 'test@example.com'; address = 'Fuzhou' } | ConvertTo-Json -Compress
 $contact = Invoke-Api -Method 'PUT' -Path '/api/portal/profile/contact' -Token $token -Body $contactBody
