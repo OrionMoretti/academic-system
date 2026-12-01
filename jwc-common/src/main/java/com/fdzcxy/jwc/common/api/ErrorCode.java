@@ -207,6 +207,14 @@ public enum ErrorCode {
     DISCIPLINE_ALREADY_REMOVED(42373, "处分已解除"),
     IMPORT_FILE_INVALID(42374, "导入文件格式错误"),
     STUDENT_FIELD_NOT_ALLOWED(42375, "学生信息不允许修改该字段"),
+    WARNING_BATCH_DUPLICATE(42380, "该学期该类型预警批次已存在"),
+    WARNING_BATCH_TYPE_INVALID(42381, "预警批次类型不合法"),
+    WARNING_HANDLE_REQUIRED(42382, "请先登记跟进记录再关闭预警"),
+    WARNING_RECORD_STATUS_INVALID(42383, "预警记录状态不允许该操作"),
+    WARNING_NOTICE_CHANNEL_UNSUPPORTED(42384, "当前环境不支持该通知渠道"),
+    WARNING_STUDENT_NOT_FOUND(42385, "该学生暂无预警记录"),
+    WARNING_RECORD_NOT_FOUND(40456, "预警记录不存在"),
+    WARNING_BATCH_NOT_FOUND(40457, "预警批次不存在"),
     INTERNAL_ERROR(50001, "系统繁忙，请稍后重试");
 
     private final int code;
