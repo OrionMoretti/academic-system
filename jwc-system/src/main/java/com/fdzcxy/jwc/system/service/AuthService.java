@@ -12,6 +12,7 @@ import com.fdzcxy.jwc.system.dto.PasswordChangeDTO;
 import com.fdzcxy.jwc.system.entity.SysUser;
 import com.fdzcxy.jwc.system.mapper.SysUserMapper;
 import com.fdzcxy.jwc.system.vo.LoginVO;
+import com.fdzcxy.jwc.system.vo.SystemVos;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -38,6 +39,8 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final JwtTokenProvider tokenProvider;
     private final TokenStore tokenStore;
+    private final LoginLogService loginLogService;
+    private final SysMenuService menuService;
 
     @Transactional
     public LoginVO login(LoginDTO dto) {
@@ -45,17 +48,21 @@ public class AuthService {
                 .eq(SysUser::getUsername, dto.getUsername())
                 .last("LIMIT 1"));
         if (user == null) {
+            loginLogService.record(dto.getUsername(), false, "用户不存在");
             throw new BizException(ErrorCode.LOGIN_FAILED);
         }
         if (user.getStatus() == null || user.getStatus() != 1) {
+            loginLogService.record(dto.getUsername(), false, "账号已停用");
             throw new BizException(ErrorCode.ACCOUNT_DISABLED);
         }
         LocalDateTime now = LocalDateTime.now();
         if (user.getLockUntil() != null && user.getLockUntil().isAfter(now)) {
+            loginLogService.record(dto.getUsername(), false, "账号已锁定");
             throw new BizException(ErrorCode.ACCOUNT_LOCKED);
         }
         if (!passwordEncoder.matches(dto.getPassword(), user.getPassword())) {
             recordFailure(user, now);
+            loginLogService.record(dto.getUsername(), false, "密码错误");
             throw new BizException(ErrorCode.LOGIN_FAILED);
         }
 
@@ -73,7 +80,13 @@ public class AuthService {
         LoginVO vo = toVO(user, roles);
         vo.setToken(token);
         vo.setExpireSeconds(tokenProvider.getExpireSeconds());
+        loginLogService.record(user.getUsername(), true, "登录成功");
         return vo;
+    }
+
+    /** 当前登录人的动态菜单树。 */
+    public List<SystemVos.MenuVO> menus() {
+        return menuService.currentMenus();
     }
 
     /** 当前登录人信息，不回传 token */

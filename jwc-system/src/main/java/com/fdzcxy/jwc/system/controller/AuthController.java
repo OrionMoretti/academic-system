@@ -5,6 +5,7 @@ import com.fdzcxy.jwc.system.dto.LoginDTO;
 import com.fdzcxy.jwc.system.dto.PasswordChangeDTO;
 import com.fdzcxy.jwc.system.service.AuthService;
 import com.fdzcxy.jwc.system.vo.LoginVO;
+import com.fdzcxy.jwc.system.vo.SystemVos;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -32,6 +33,12 @@ public class AuthController {
     @GetMapping("/me")
     public Result<LoginVO> me() {
         return Result.ok(authService.current());
+    }
+
+    /** 当前登录人可见菜单树，前端据此生成动态路由。 */
+    @GetMapping("/menus")
+    public Result<java.util.List<SystemVos.MenuVO>> menus() {
+        return Result.ok(authService.menus());
     }
 
     @PostMapping("/logout")
