@@ -58,6 +58,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="学籍管理">
+          <el-menu-item v-for="item in studentItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
         <el-menu-item-group title="申请与审批">
           <el-menu-item v-for="item in workflowItems" :key="item.path" :index="item.path">
             <el-icon><component :is="item.icon" /></el-icon>
@@ -194,6 +200,15 @@ const minorItems = [
 /** 统一申请与审批中心：流程定义、待办审批、实例台账。 */
 const workflowItems = [
   { path: '/admin/workflow/center', title: '申请审批中心', icon: Tickets }
+]
+
+/** 学籍管理：学生主档、学期注册、学籍异动、毕业审核、证书。 */
+const studentItems = [
+  { path: '/admin/student/students', title: '学生主档', icon: User },
+  { path: '/admin/student/registers', title: '学期注册', icon: Checked },
+  { path: '/admin/student/status-changes', title: '学籍异动', icon: Memo },
+  { path: '/admin/student/graduation', title: '毕业审核', icon: DocumentChecked },
+  { path: '/admin/student/certificates', title: '毕业与结业证书', icon: Medal }
 ]
 
 const roleLabel = computed(() => {

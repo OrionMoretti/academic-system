@@ -152,6 +152,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '申请中心', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/student-status',
+        name: 'MyStudentStatus',
+        component: () => import('@/views/portal/student/MyStudentStatusView.vue'),
+        meta: { title: '我的学籍', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -404,6 +410,36 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminWorkflowCenter',
         component: () => import('@/views/admin/workflow/WorkflowCenterView.vue'),
         meta: { title: '申请审批中心', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'student/students',
+        name: 'AdminStudents',
+        component: () => import('@/views/admin/student/StudentsView.vue'),
+        meta: { title: '学生主档', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'student/registers',
+        name: 'AdminStudentRegisters',
+        component: () => import('@/views/admin/student/RegistersView.vue'),
+        meta: { title: '学期注册', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'student/status-changes',
+        name: 'AdminStudentStatusChanges',
+        component: () => import('@/views/admin/student/StatusChangesView.vue'),
+        meta: { title: '学籍异动', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'student/graduation',
+        name: 'AdminStudentGraduation',
+        component: () => import('@/views/admin/student/GraduationView.vue'),
+        meta: { title: '毕业审核', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'student/certificates',
+        name: 'AdminStudentCertificates',
+        component: () => import('@/views/admin/student/CertificatesView.vue'),
+        meta: { title: '毕业与结业证书', roles: ADMIN_ROLES }
       }
     ]
   },
