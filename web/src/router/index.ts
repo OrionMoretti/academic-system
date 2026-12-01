@@ -229,6 +229,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '我的看板' }
       },
       {
+        path: 'portal/rag',
+        name: 'PortalRag',
+        component: () => import('@/views/portal/RagChatView.vue'),
+        meta: { title: '智能教务问答' }
+      },
+      {
         path: 'portal/forbidden',
         name: 'Forbidden',
         component: () => import('@/views/ForbiddenView.vue'),
@@ -589,6 +595,12 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminSystemLoginLogs',
         component: () => import('@/views/admin/system/LoginLogView.vue'),
         meta: { title: '登录日志', roles: ['SUPER_ADMIN', 'ADMIN', 'ACADEMIC_ADMIN'] }
+      },
+      {
+        path: 'rag',
+        name: 'AdminRag',
+        component: () => import('@/views/admin/rag/KnowledgeManageView.vue'),
+        meta: { title: '知识库管理', roles: ADMIN_ROLES }
       }
     ]
   },

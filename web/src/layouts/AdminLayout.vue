@@ -88,6 +88,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="智能问答">
+          <el-menu-item v-for="item in ragItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
         <el-menu-item-group title="系统管理">
           <el-menu-item v-for="item in systemItems" :key="item.path" :index="item.path">
             <el-icon><component :is="item.icon" /></el-icon>
@@ -147,6 +153,7 @@ import { ElMessageBox } from 'element-plus'
 import {
   Box,
   Calendar,
+  ChatDotRound,
   Checked,
   Coin,
   Collection,
@@ -253,6 +260,11 @@ const cmsItems = [
   { path: '/admin/cms/guides', title: '办事指南', icon: Document },
   { path: '/admin/cms/contacts', title: '联系方式', icon: OfficeBuilding },
   { path: '/admin/cms/messages', title: '留言管理', icon: Tickets }
+]
+
+/** 智能问答：知识库维护与切片重建。 */
+const ragItems = [
+  { path: '/admin/rag', title: '知识库管理', icon: ChatDotRound }
 ]
 
 /** 系统管理：账号、角色、菜单、字典、规则参数与审计日志。 */
