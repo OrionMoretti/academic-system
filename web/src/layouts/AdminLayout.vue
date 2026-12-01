@@ -76,6 +76,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="公共信息">
+          <el-menu-item v-for="item in cmsItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -97,6 +103,11 @@
             <span class="user-account">{{ auth.user?.username }}</span>
           </div>
           <el-avatar :size="36" class="avatar">{{ avatarText }}</el-avatar>
+          <el-tooltip content="修改密码" placement="bottom">
+            <el-button class="logout-button" circle text @click="showPassword = true">
+              <el-icon><Key /></el-icon>
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="退出登录" placement="bottom">
             <el-button class="logout-button" circle text @click="handleLogout">
               <el-icon><SwitchButton /></el-icon>
@@ -113,11 +124,12 @@
         </router-view>
       </el-main>
     </el-container>
+    <PasswordDialog v-model="showPassword" />
   </el-container>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
@@ -132,6 +144,7 @@ import {
   Edit,
   EditPen,
   House,
+  Key,
   Medal,
   Memo,
   OfficeBuilding,
@@ -142,11 +155,13 @@ import {
   User,
   Warning
 } from '@element-plus/icons-vue'
+import PasswordDialog from '@/components/PasswordDialog.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const showPassword = ref(false)
 
 const menuItems = [
   { path: '/admin/base/org', title: '组织架构', icon: OfficeBuilding },
@@ -207,6 +222,14 @@ const minorItems = [
 /** 统一申请与审批中心：流程定义、待办审批、实例台账。 */
 const workflowItems = [
   { path: '/admin/workflow/center', title: '申请审批中心', icon: Tickets }
+]
+
+/** 公共信息：通知、办事指南、联系方式、留言管理。 */
+const cmsItems = [
+  { path: '/admin/cms/notices', title: '通知管理', icon: Reading },
+  { path: '/admin/cms/guides', title: '办事指南', icon: Document },
+  { path: '/admin/cms/contacts', title: '联系方式', icon: OfficeBuilding },
+  { path: '/admin/cms/messages', title: '留言管理', icon: Tickets }
 ]
 
 /** 学籍管理：学生主档、学期注册、学籍异动、毕业审核、证书。 */
@@ -395,7 +418,9 @@ async function handleLogout() {
   box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.12);
 }
 
-:global(html), :global(body), :global(#app) { width: 100%; overflow-x: hidden; }`r`n`r`n.workspace {
+:global(html), :global(body), :global(#app) { width: 100%; overflow-x: hidden; }
+
+.workspace {
   min-width: 0;
   background: transparent;
 }

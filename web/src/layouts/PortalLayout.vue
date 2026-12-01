@@ -43,6 +43,11 @@
             <span class="user-account">{{ auth.user?.username }}</span>
           </div>
           <el-avatar :size="36" class="avatar">{{ avatarText }}</el-avatar>
+          <el-tooltip content="修改密码" placement="bottom">
+            <el-button class="logout-button" circle text @click="showPassword = true">
+              <el-icon><Key /></el-icon>
+            </el-button>
+          </el-tooltip>
           <el-tooltip content="退出登录" placement="bottom">
             <el-button class="logout-button" circle text @click="handleLogout">
               <el-icon><SwitchButton /></el-icon>
@@ -59,11 +64,12 @@
         </router-view>
       </el-main>
     </el-container>
+    <PasswordDialog v-model="showPassword" />
   </el-container>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessageBox } from 'element-plus'
 import {
@@ -73,6 +79,7 @@ import {
   DataLine,
   Document,
   EditPen,
+  Key,
   List,
   Medal,
   Notebook,
@@ -88,11 +95,21 @@ import {
   Wallet,
   Warning
 } from '@element-plus/icons-vue'
+import PasswordDialog from '@/components/PasswordDialog.vue'
 import { useAuthStore } from '@/stores/auth'
 
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const showPassword = ref(false)
+
+/** 公共信息菜单：通知、指南、联系方式、留言，学生与教师共用。 */
+const cmsMenuItems = [
+  { path: '/portal/notices', title: '通知中心', icon: Reading },
+  { path: '/portal/guides', title: '办事指南', icon: Document },
+  { path: '/portal/contacts', title: '联系方式', icon: Postcard },
+  { path: '/portal/messages', title: '我的留言', icon: ChatDotRound }
+]
 
 const menuItems = computed(() => {
   if (auth.isTeacher) {
@@ -103,7 +120,8 @@ const menuItems = computed(() => {
       { path: '/portal/teacher/grades', title: '成绩录入', icon: EditPen },
       { path: '/portal/teacher/eval-results', title: '评教结果', icon: DataLine },
       { path: '/portal/teacher/invigilation', title: '我的监考', icon: Calendar },
-      { path: '/portal/teacher/applies', title: '我的教学申请', icon: Tickets }
+      { path: '/portal/teacher/applies', title: '我的教学申请', icon: Tickets },
+      ...cmsMenuItems
     ]
   }
   if (auth.isStudent) {
@@ -129,7 +147,8 @@ const menuItems = computed(() => {
       { path: '/portal/minor', title: '微专业与辅修', icon: Collection },
       { path: '/portal/minor/my', title: '我的辅修', icon: Medal },
       { path: '/portal/minor/extends', title: '延长申请', icon: Calendar },
-      { path: '/portal/applications', title: '申请中心', icon: Tickets }
+      { path: '/portal/applications', title: '申请中心', icon: Tickets },
+      ...cmsMenuItems
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]

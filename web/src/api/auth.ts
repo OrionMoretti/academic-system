@@ -24,3 +24,8 @@ export function getMe(): Promise<LoginResult> {
 export function logout(): Promise<void> {
   return request<void>({ url: '/auth/logout', method: 'post' })
 }
+
+/** PUT /api/auth/password（成功后旧 token 失效） */
+export function changePassword(payload: { oldPassword: string; newPassword: string }): Promise<void> {
+  return request<void>({ url: '/auth/password', method: 'put', data: payload })
+}

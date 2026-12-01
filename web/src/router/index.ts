@@ -164,6 +164,30 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '学业预警', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/notices',
+        name: 'PortalNotices',
+        component: () => import('@/views/portal/cms/NoticeCenterView.vue'),
+        meta: { title: '通知中心', roles: ['STUDENT', 'TEACHER'] }
+      },
+      {
+        path: 'portal/guides',
+        name: 'PortalGuides',
+        component: () => import('@/views/portal/cms/GuideCenterView.vue'),
+        meta: { title: '办事指南', roles: ['STUDENT', 'TEACHER'] }
+      },
+      {
+        path: 'portal/contacts',
+        name: 'PortalContacts',
+        component: () => import('@/views/portal/cms/ContactCenterView.vue'),
+        meta: { title: '联系方式', roles: ['STUDENT', 'TEACHER'] }
+      },
+      {
+        path: 'portal/messages',
+        name: 'PortalMessages',
+        component: () => import('@/views/portal/cms/MyMessagesView.vue'),
+        meta: { title: '我的留言', roles: ['STUDENT', 'TEACHER'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -452,6 +476,30 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminWarnings',
         component: () => import('@/views/admin/warning/WarningCenterView.vue'),
         meta: { title: '学业预警', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'cms/notices',
+        name: 'AdminCmsNotices',
+        component: () => import('@/views/admin/cms/NoticeManageView.vue'),
+        meta: { title: '通知管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'cms/guides',
+        name: 'AdminCmsGuides',
+        component: () => import('@/views/admin/cms/GuideManageView.vue'),
+        meta: { title: '办事指南管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'cms/contacts',
+        name: 'AdminCmsContacts',
+        component: () => import('@/views/admin/cms/ContactManageView.vue'),
+        meta: { title: '联系方式管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'cms/messages',
+        name: 'AdminCmsMessages',
+        component: () => import('@/views/admin/cms/MessageManageView.vue'),
+        meta: { title: '留言管理', roles: ADMIN_ROLES }
       }
     ]
   },
