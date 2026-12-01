@@ -52,6 +52,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="微专业与辅修">
+          <el-menu-item v-for="item in minorItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -170,6 +176,13 @@ const competitionItems = [
   { path: '/admin/competitions/registrations', title: '报名审核', icon: Checked },
   { path: '/admin/competitions/awards', title: '获奖与学分', icon: Medal },
   { path: '/admin/competitions/rules', title: '学分规则', icon: DataAnalysis }
+]
+
+/** 微专业与辅修菜单：项目管理、申请审核、延长审批 */
+const minorItems = [
+  { path: '/admin/minor/programs', title: '项目管理', icon: Collection },
+  { path: '/admin/minor/applications', title: '申请审核', icon: Checked },
+  { path: '/admin/minor/extends', title: '延长审批', icon: Memo }
 ]
 
 const roleLabel = computed(() => {

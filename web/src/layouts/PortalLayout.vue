@@ -121,7 +121,10 @@ const menuItems = computed(() => {
       { path: '/portal/exams', title: '我的考试', icon: Calendar },
       { path: '/portal/exams/unified', title: '统考成绩', icon: Medal },
       { path: '/portal/competitions', title: '竞赛报名', icon: Trophy },
-      { path: '/portal/competitions/my', title: '我的竞赛', icon: Medal }
+      { path: '/portal/competitions/my', title: '我的竞赛', icon: Medal },
+      { path: '/portal/minor', title: '微专业与辅修', icon: Collection },
+      { path: '/portal/minor/my', title: '我的辅修', icon: Medal },
+      { path: '/portal/minor/extends', title: '延长申请', icon: Calendar }
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]

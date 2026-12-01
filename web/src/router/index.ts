@@ -128,6 +128,24 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '我的竞赛', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/minor',
+        name: 'PortalMinor',
+        component: () => import('@/views/portal/minor/MinorView.vue'),
+        meta: { title: '微专业与辅修', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/minor/my',
+        name: 'PortalMyMinor',
+        component: () => import('@/views/portal/minor/MyMinorView.vue'),
+        meta: { title: '我的辅修项目', roles: ['STUDENT'] }
+      },
+      {
+        path: 'portal/minor/extends',
+        name: 'PortalMinorExtends',
+        component: () => import('@/views/portal/minor/ExtendView.vue'),
+        meta: { title: '辅修延长申请', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -356,6 +374,24 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminCompetitionRules',
         component: () => import('@/views/admin/competition/CreditRuleView.vue'),
         meta: { title: '竞赛学分规则', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'minor/programs',
+        name: 'AdminMinorPrograms',
+        component: () => import('@/views/admin/minor/ProgramsView.vue'),
+        meta: { title: '微专业项目管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'minor/applications',
+        name: 'AdminMinorApplications',
+        component: () => import('@/views/admin/minor/ApplicationsView.vue'),
+        meta: { title: '微专业申请审核', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'minor/extends',
+        name: 'AdminMinorExtends',
+        component: () => import('@/views/admin/minor/ExtendsView.vue'),
+        meta: { title: '延长修读审批', roles: ADMIN_ROLES }
       }
     ]
   },
