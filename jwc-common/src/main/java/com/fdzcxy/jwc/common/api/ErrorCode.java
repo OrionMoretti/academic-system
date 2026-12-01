@@ -215,6 +215,15 @@ public enum ErrorCode {
     WARNING_STUDENT_NOT_FOUND(42385, "该学生暂无预警记录"),
     WARNING_RECORD_NOT_FOUND(40456, "预警记录不存在"),
     WARNING_BATCH_NOT_FOUND(40457, "预警批次不存在"),
+    CMS_NOTICE_NOT_FOUND(40460, "通知不存在"),
+    CMS_GUIDE_NOT_FOUND(40461, "办事指南不存在"),
+    CMS_CONTACT_NOT_FOUND(40462, "联系方式不存在"),
+    CMS_MESSAGE_NOT_FOUND(40463, "留言不存在"),
+    OLD_PASSWORD_INCORRECT(40105, "旧密码不正确"),
+    CMS_NOTICE_STATUS_INVALID(42390, "通知状态不允许该操作"),
+    CMS_MESSAGE_FORBIDDEN(42391, "无权查看或回复该留言"),
+    CMS_MESSAGE_CLOSED(42392, "留言已关闭"),
+    CMS_MESSAGE_RECEIVER_INVALID(42393, "回复对象不合法"),
     INTERNAL_ERROR(50001, "系统繁忙，请稍后重试");
 
     private final int code;

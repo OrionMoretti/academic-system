@@ -19,6 +19,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
         "com.fdzcxy.jwc.academic.grade.mapper", "com.fdzcxy.jwc.academic.exam.mapper",
         "com.fdzcxy.jwc.academic.competition.mapper", "com.fdzcxy.jwc.academic.minor.mapper",
         "com.fdzcxy.jwc.academic.warning.mapper",
+        "com.fdzcxy.jwc.academic.cms.mapper",
         "com.fdzcxy.jwc.academic.application.mapper"})
 public class JwcApplication {
 
