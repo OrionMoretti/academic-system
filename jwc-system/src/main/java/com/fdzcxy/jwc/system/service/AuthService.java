@@ -8,6 +8,7 @@ import com.fdzcxy.jwc.framework.security.LoginUser;
 import com.fdzcxy.jwc.framework.security.SecurityUtils;
 import com.fdzcxy.jwc.framework.security.TokenStore;
 import com.fdzcxy.jwc.system.dto.LoginDTO;
+import com.fdzcxy.jwc.system.dto.PasswordChangeDTO;
 import com.fdzcxy.jwc.system.entity.SysUser;
 import com.fdzcxy.jwc.system.mapper.SysUserMapper;
 import com.fdzcxy.jwc.system.vo.LoginVO;
@@ -89,6 +90,31 @@ public class AuthService {
 
     public void logout() {
         tokenStore.remove(SecurityUtils.getUserId());
+    }
+
+    /**
+     * 修改当前登录人密码。
+     *
+     * <p>安全策略：先校验旧密码，再 BCrypt 重新加密；成功后删除当前 token，
+     * 强制重新登录，避免旧 token 继续使用。</p>
+     */
+    @Transactional
+    public void changePassword(PasswordChangeDTO dto) {
+        Long userId = SecurityUtils.getUserId();
+        SysUser user = userMapper.selectById(userId);
+        if (user == null) {
+            throw new BizException(ErrorCode.NOT_FOUND);
+        }
+        if (!passwordEncoder.matches(dto.getOldPassword(), user.getPassword())) {
+            throw new BizException(ErrorCode.OLD_PASSWORD_INCORRECT);
+        }
+        if (passwordEncoder.matches(dto.getNewPassword(), user.getPassword())) {
+            throw new BizException(ErrorCode.BAD_REQUEST, "新密码不能与旧密码相同");
+        }
+        user.setPassword(passwordEncoder.encode(dto.getNewPassword()));
+        user.setPwdUpdateTime(LocalDateTime.now());
+        userMapper.updateById(user);
+        tokenStore.remove(userId);
     }
 
     private void recordFailure(SysUser user, LocalDateTime now) {
