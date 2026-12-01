@@ -40,6 +40,21 @@ jwc:
     timeout-millis: 800
     password: ${REDIS_PASSWORD:}
     database: ${REDIS_DATABASE:0}
+  rag:
+    enabled: ${JWC_RAG_ENABLED:true}
+    top-k: ${JWC_RAG_TOP_K:5}
+    min-score: ${JWC_RAG_MIN_SCORE:0}
+    max-context-chars: ${JWC_RAG_MAX_CONTEXT_CHARS:4000}
+    chunk-size: ${JWC_RAG_CHUNK_SIZE:450}
+    chunk-overlap: ${JWC_RAG_CHUNK_OVERLAP:80}
+  llm:
+    enabled: ${LLM_ENABLED:true}
+    base-url: ${LLM_BASE_URL:https://api.deepseek.com/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:deepseek-chat}
+    temperature: ${LLM_TEMPERATURE:0.2}
+    max-tokens: ${LLM_MAX_TOKENS:800}
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:30}
 
 springdoc:
   api-docs:

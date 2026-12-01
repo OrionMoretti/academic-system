@@ -224,6 +224,14 @@ public enum ErrorCode {
     CMS_MESSAGE_FORBIDDEN(42391, "无权查看或回复该留言"),
     CMS_MESSAGE_CLOSED(42392, "留言已关闭"),
     CMS_MESSAGE_RECEIVER_INVALID(42393, "回复对象不合法"),
+    RAG_DOCUMENT_NOT_FOUND(40470, "知识文档不存在"),
+    RAG_CONVERSATION_NOT_FOUND(40471, "问答会话不存在"),
+    RAG_MESSAGE_NOT_FOUND(40472, "问答消息不存在"),
+    RAG_FILE_INVALID(42394, "知识文件格式或内容不合法"),
+    RAG_DOCUMENT_EMPTY(42395, "知识文档正文为空"),
+    RAG_DOCUMENT_STATUS_INVALID(42396, "知识文档状态不允许该操作"),
+    RAG_LLM_FAILED(42397, "智能问答生成失败"),
+    RAG_CONVERSATION_FORBIDDEN(42398, "无权访问该问答会话"),
     INTERNAL_ERROR(50001, "系统繁忙，请稍后重试");
 
     private final int code;
