@@ -58,6 +58,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="申请与审批">
+          <el-menu-item v-for="item in workflowItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -183,6 +189,11 @@ const minorItems = [
   { path: '/admin/minor/programs', title: '项目管理', icon: Collection },
   { path: '/admin/minor/applications', title: '申请审核', icon: Checked },
   { path: '/admin/minor/extends', title: '延长审批', icon: Memo }
+]
+
+/** 统一申请与审批中心：流程定义、待办审批、实例台账。 */
+const workflowItems = [
+  { path: '/admin/workflow/center', title: '申请审批中心', icon: Tickets }
 ]
 
 const roleLabel = computed(() => {
@@ -357,7 +368,7 @@ async function handleLogout() {
   box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.12);
 }
 
-.workspace {
+:global(html), :global(body), :global(#app) { width: 100%; overflow-x: hidden; }`r`n`r`n.workspace {
   min-width: 0;
   background: transparent;
 }
@@ -436,6 +447,7 @@ async function handleLogout() {
 .main {
   padding: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   background: transparent;
 }
 

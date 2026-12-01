@@ -146,6 +146,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '辅修延长申请', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/applications',
+        name: 'PortalApplications',
+        component: () => import('@/views/portal/application/ApplicationCenterView.vue'),
+        meta: { title: '申请中心', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -392,6 +398,12 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminMinorExtends',
         component: () => import('@/views/admin/minor/ExtendsView.vue'),
         meta: { title: '延长修读审批', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'workflow/center',
+        name: 'AdminWorkflowCenter',
+        component: () => import('@/views/admin/workflow/WorkflowCenterView.vue'),
+        meta: { title: '申请审批中心', roles: ADMIN_ROLES }
       }
     ]
   },

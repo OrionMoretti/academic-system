@@ -124,7 +124,8 @@ const menuItems = computed(() => {
       { path: '/portal/competitions/my', title: '我的竞赛', icon: Medal },
       { path: '/portal/minor', title: '微专业与辅修', icon: Collection },
       { path: '/portal/minor/my', title: '我的辅修', icon: Medal },
-      { path: '/portal/minor/extends', title: '延长申请', icon: Calendar }
+      { path: '/portal/minor/extends', title: '延长申请', icon: Calendar },
+      { path: '/portal/applications', title: '申请中心', icon: Tickets }
     ]
   }
   return [{ path: '/portal/profile', title: '个人信息', icon: User }]
