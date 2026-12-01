@@ -22,6 +22,12 @@
           <el-icon><component :is="item.icon" /></el-icon>
           <span>{{ item.title }}</span>
         </el-menu-item>
+        <el-menu-item-group title="数据看板">
+          <el-menu-item v-for="item in dashboardItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
         <el-menu-item-group title="教学运行">
           <el-menu-item v-for="item in teachingItems" :key="item.path" :index="item.path">
             <el-icon><component :is="item.icon" /></el-icon>
@@ -170,6 +176,17 @@ const menuItems = [
   { path: '/admin/base/classrooms', title: '教室管理', icon: House },
   { path: '/admin/base/teachers', title: '教师管理', icon: User },
   { path: '/admin/plans', title: '培养方案', icon: Document }
+]
+
+/** 数据看板：总览与关键指标分析。 */
+const dashboardItems = [
+  { path: '/admin/dashboard', title: '看板总览', icon: DataAnalysis },
+  { path: '/admin/dashboard/grades', title: '成绩分析', icon: DocumentChecked },
+  { path: '/admin/dashboard/gpa', title: 'GPA 分析', icon: Medal },
+  { path: '/admin/dashboard/retakes', title: '重修趋势', icon: Edit },
+  { path: '/admin/dashboard/warnings', title: '预警看板', icon: Warning },
+  { path: '/admin/dashboard/credits', title: '学分结构', icon: Collection },
+  { path: '/admin/dashboard/selection', title: '选课热度', icon: Trophy }
 ]
 
 const teachingItems = [

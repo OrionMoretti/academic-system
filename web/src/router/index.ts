@@ -224,6 +224,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '我的监考', roles: ['TEACHER'] }
       },
       {
+        path: 'portal/dashboard',
+        name: 'PortalDashboard',
+        component: () => import('@/views/portal/DashboardView.vue'),
+        meta: { title: '我的看板' }
+      },
+      {
         path: 'portal/forbidden',
         name: 'Forbidden',
         component: () => import('@/views/ForbiddenView.vue'),
@@ -476,6 +482,48 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminWarnings',
         component: () => import('@/views/admin/warning/WarningCenterView.vue'),
         meta: { title: '学业预警', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard',
+        name: 'AdminDashboard',
+        component: () => import('@/views/admin/dashboard/DashboardOverviewView.vue'),
+        meta: { title: '数据看板', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard/grades',
+        name: 'AdminDashboardGrades',
+        component: () => import('@/views/admin/dashboard/GradeAnalysisView.vue'),
+        meta: { title: '成绩分析', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard/gpa',
+        name: 'AdminDashboardGpa',
+        component: () => import('@/views/admin/dashboard/GpaAnalysisView.vue'),
+        meta: { title: 'GPA 分析', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard/retakes',
+        name: 'AdminDashboardRetakes',
+        component: () => import('@/views/admin/dashboard/RetakeTrendView.vue'),
+        meta: { title: '重修趋势', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard/warnings',
+        name: 'AdminDashboardWarnings',
+        component: () => import('@/views/admin/dashboard/WarningDashboardView.vue'),
+        meta: { title: '预警看板', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard/credits',
+        name: 'AdminDashboardCredits',
+        component: () => import('@/views/admin/dashboard/CreditStructureView.vue'),
+        meta: { title: '学分结构', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'dashboard/selection',
+        name: 'AdminDashboardSelection',
+        component: () => import('@/views/admin/dashboard/SelectionHeatView.vue'),
+        meta: { title: '选课热度', roles: ADMIN_ROLES }
       },
       {
         path: 'cms/notices',

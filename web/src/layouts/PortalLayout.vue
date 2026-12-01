@@ -115,6 +115,7 @@ const menuItems = computed(() => {
   if (auth.isTeacher) {
     return [
       { path: '/portal/profile', title: '个人信息', icon: User },
+      { path: '/portal/dashboard', title: '我的看板', icon: DataLine },
       { path: '/portal/teacher-home', title: '我的课程', icon: Notebook },
       { path: '/portal/teacher/classes', title: '我的教学班', icon: Collection },
       { path: '/portal/teacher/grades', title: '成绩录入', icon: EditPen },
@@ -127,6 +128,7 @@ const menuItems = computed(() => {
   if (auth.isStudent) {
     return [
       { path: '/portal/profile', title: '个人信息', icon: User },
+      { path: '/portal/dashboard', title: '我的看板', icon: DataLine },
       { path: '/portal/program', title: '培养计划', icon: Reading },
       { path: '/portal/credit-ledger', title: '学分账本', icon: Wallet },
       { path: '/portal/study-progress', title: '学业进度', icon: TrendCharts },
