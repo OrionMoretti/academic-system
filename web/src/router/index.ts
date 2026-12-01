@@ -2,9 +2,8 @@ import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 
 /**
- * 模块 2 使用静态路由，路由守卫里再做一次角色校验。
- * 模块 14 接入后端菜单后，可把 children 改为 menu 动态 addRoute，
- * 页面组件路径与菜单 component 字段约定保持一致。
+ * 路由采用静态注册 + 角色守卫。
+ * 后端已提供菜单树接口；当前保留静态注册，避免菜单种子缺项导致演示页面空白。
  */
 const ADMIN_ROLES = [
   'ADMIN',
@@ -240,7 +239,7 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/admin',
     component: () => import('@/layouts/AdminLayout.vue'),
-    redirect: '/admin/base/org',
+    redirect: '/admin/dashboard',
     meta: { roles: ADMIN_ROLES },
     children: [
       {
@@ -595,7 +594,7 @@ const routes: RouteRecordRaw[] = [
   },
   {
     path: '/:pathMatch(.*)*',
-    redirect: '/portal/profile'
+    redirect: '/login'
   }
 ]
 
@@ -628,7 +627,16 @@ router.beforeEach(async (to) => {
 
   const roles = (to.meta.roles as string[] | undefined) ?? []
   if (roles.length > 0 && !roles.includes(user.userType)) {
+    // 管理员误入师生端页面时回管理端首页，而不是停留在“暂无权限”空白页
+    if (ADMIN_ROLES.includes(user.userType)) {
+      return defaultRouteFor(user.userType)
+    }
     return { name: 'Forbidden' }
+  }
+
+  // 管理员直接访问 /portal/forbidden 时也回管理端首页
+  if (to.name === 'Forbidden' && ADMIN_ROLES.includes(user.userType)) {
+    return defaultRouteFor(user.userType)
   }
 
   return true
@@ -638,7 +646,7 @@ router.beforeEach(async (to) => {
 export function defaultRouteFor(userType: string): string {
   if (userType === 'TEACHER') return '/portal/teacher/classes'
   if (userType === 'STUDENT') return '/portal/profile'
-  if (ADMIN_ROLES.includes(userType)) return '/admin/base/org'
+  if (ADMIN_ROLES.includes(userType)) return '/admin/dashboard'
   return '/portal/forbidden'
 }
 
