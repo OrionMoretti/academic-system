@@ -158,6 +158,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '我的学籍', roles: ['STUDENT'] }
       },
       {
+        path: 'portal/warnings',
+        name: 'MyWarnings',
+        component: () => import('@/views/portal/warning/MyWarningsView.vue'),
+        meta: { title: '学业预警', roles: ['STUDENT'] }
+      },
+      {
         path: 'portal/teacher-home',
         name: 'TeacherHome',
         component: () => import('@/views/portal/TeacherHomeView.vue'),
@@ -440,6 +446,12 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminStudentCertificates',
         component: () => import('@/views/admin/student/CertificatesView.vue'),
         meta: { title: '毕业与结业证书', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'warnings',
+        name: 'AdminWarnings',
+        component: () => import('@/views/admin/warning/WarningCenterView.vue'),
+        meta: { title: '学业预警', roles: ADMIN_ROLES }
       }
     ]
   },

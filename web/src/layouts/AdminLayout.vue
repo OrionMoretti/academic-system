@@ -64,6 +64,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="学业预警">
+          <el-menu-item v-for="item in warningItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
         <el-menu-item-group title="申请与审批">
           <el-menu-item v-for="item in workflowItems" :key="item.path" :index="item.path">
             <el-icon><component :is="item.icon" /></el-icon>
@@ -133,7 +139,8 @@ import {
   SwitchButton,
   Tickets,
   Trophy,
-  User
+  User,
+  Warning
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -209,6 +216,11 @@ const studentItems = [
   { path: '/admin/student/status-changes', title: '学籍异动', icon: Memo },
   { path: '/admin/student/graduation', title: '毕业审核', icon: DocumentChecked },
   { path: '/admin/student/certificates', title: '毕业与结业证书', icon: Medal }
+]
+
+/** 学业预警：批次跑批、预警名单、跟进通知。 */
+const warningItems = [
+  { path: '/admin/warnings', title: '学业预警', icon: Warning }
 ]
 
 const roleLabel = computed(() => {

@@ -85,7 +85,8 @@ import {
   TrendCharts,
   Trophy,
   User,
-  Wallet
+  Wallet,
+  Warning
 } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 
@@ -111,6 +112,7 @@ const menuItems = computed(() => {
       { path: '/portal/program', title: '培养计划', icon: Reading },
       { path: '/portal/credit-ledger', title: '学分账本', icon: Wallet },
       { path: '/portal/study-progress', title: '学业进度', icon: TrendCharts },
+      { path: '/portal/warnings', title: '学业预警', icon: Warning },
       { path: '/portal/student-status', title: '我的学籍', icon: Postcard },
       { path: '/portal/enrollment/select', title: '选课中心', icon: Search },
       { path: '/portal/enrollment/my', title: '我的选课', icon: List },
