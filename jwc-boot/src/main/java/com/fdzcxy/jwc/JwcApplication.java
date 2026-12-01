@@ -13,7 +13,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication
 @ConfigurationPropertiesScan
 @EnableScheduling
-@MapperScan({"com.fdzcxy.jwc.system.mapper", "com.fdzcxy.jwc.academic.mapper",
+@MapperScan({"com.fdzcxy.jwc.system.mapper", "com.fdzcxy.jwc.academic.mapper", "com.fdzcxy.jwc.academic.student.mapper",
         "com.fdzcxy.jwc.academic.basedata.mapper", "com.fdzcxy.jwc.academic.plan.mapper",
         "com.fdzcxy.jwc.academic.teaching.mapper",
         "com.fdzcxy.jwc.academic.grade.mapper", "com.fdzcxy.jwc.academic.exam.mapper",

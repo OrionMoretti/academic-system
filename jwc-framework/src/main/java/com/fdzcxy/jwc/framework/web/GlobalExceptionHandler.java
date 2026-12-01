@@ -5,6 +5,7 @@ import com.fdzcxy.jwc.common.api.Result;
 import com.fdzcxy.jwc.common.exception.BizException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.validation.BindException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -49,6 +50,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.FORBIDDEN)
     public Result<Void> handleDenied(AccessDeniedException ex) {
         return Result.fail(ErrorCode.FORBIDDEN);
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Result<Void> handleUnreadable(HttpMessageNotReadableException ex) {
+        return Result.fail(ErrorCode.BAD_REQUEST, "请求体格式不正确，请检查 JSON 语法");
     }
 
     @ExceptionHandler(Exception.class)
