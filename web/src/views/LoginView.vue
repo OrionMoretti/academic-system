@@ -1,5 +1,5 @@
 <template>
-  <div class="login-page">
+  <div class="login-page" :style="{ '--cas-bg': `url(${casLoginBg})` }">
     <div class="login-shell">
       <section class="brand-panel">
         <div class="brand-top">
@@ -123,6 +123,7 @@ import { ElMessage, type FormInstance, type FormRules } from 'element-plus'
 import { ArrowRight, CircleCheck, Lock, User } from '@element-plus/icons-vue'
 import { useAuthStore } from '@/stores/auth'
 import { defaultRouteFor } from '@/router'
+import casLoginBg from '@/assets/cas-login-bg.png'
 
 const router = useRouter()
 const route = useRoute()
@@ -168,10 +169,12 @@ async function handleLogin() {
   align-items: center;
   justify-content: center;
   padding: 32px;
+  /* 背景取自学院 CAS 统一认证登录页的校园实景图，叠加深蓝遮罩保证文字可读性 */
   background:
-    radial-gradient(circle at 12% 16%, rgba(47, 107, 255, 0.2), transparent 36%),
-    radial-gradient(circle at 88% 82%, rgba(20, 184, 212, 0.14), transparent 38%),
-    linear-gradient(150deg, #081a3d 0%, #0e2a61 48%, #071633 100%);
+    radial-gradient(circle at 12% 16%, rgba(47, 107, 255, 0.28), transparent 36%),
+    radial-gradient(circle at 88% 82%, rgba(20, 184, 212, 0.16), transparent 38%),
+    linear-gradient(120deg, rgba(3, 15, 38, 0.86) 0%, rgba(7, 29, 70, 0.58) 52%, rgba(4, 18, 44, 0.86) 100%),
+    var(--cas-bg) center / cover no-repeat;
 }
 
 .login-shell {
@@ -195,10 +198,11 @@ async function handleLogin() {
   padding: 40px 46px 34px;
   overflow: hidden;
   color: #fff;
+  /* 左侧品牌区改为半透明深蓝玻璃，让身后的校园实景透出来 */
   background:
-    radial-gradient(circle at 82% 12%, rgba(79, 140, 255, 0.42), transparent 34%),
-    radial-gradient(circle at 8% 92%, rgba(20, 184, 212, 0.22), transparent 34%),
-    linear-gradient(155deg, #0a1f4b 0%, #10316f 54%, #0a1c42 100%);
+    radial-gradient(circle at 82% 12%, rgba(79, 140, 255, 0.32), transparent 34%),
+    radial-gradient(circle at 8% 92%, rgba(20, 184, 212, 0.18), transparent 34%),
+    linear-gradient(155deg, rgba(7, 25, 60, 0.72) 0%, rgba(11, 43, 101, 0.58) 54%, rgba(5, 21, 50, 0.78) 100%);
 }
 
 .brand-panel::before {
