@@ -140,6 +140,23 @@ public enum ErrorCode {
     COMPETITION_REGISTRATION_NOT_FOUND(40431, "竞赛报名记录不存在"),
     COMPETITION_AWARD_NOT_FOUND(40432, "竞赛获奖记录不存在"),
     COMPETITION_RULE_NOT_FOUND(40433, "竞赛学分折算规则不存在"),
+    MINOR_PROGRAM_NOT_FOUND(40434, "辅修/微专业项目不存在"),
+    MINOR_APPLY_NOT_FOUND(40435, "辅修/微专业申请不存在"),
+    MINOR_SELECTION_NOT_FOUND(40436, "项目选课记录不存在"),
+    EXTEND_APPLY_NOT_FOUND(40437, "延长修读申请不存在"),
+    MINOR_PROGRAM_STATUS(42330, "项目状态不允许该操作"),
+    MINOR_APPLY_WINDOW(42331, "当前不在项目申请时间内"),
+    MINOR_ACTIVE_PROGRAM_EXISTS(42332, "已有有效的辅修/微专业项目"),
+    MINOR_APPLY_DUPLICATE(42333, "该项目已有待审核申请"),
+    MINOR_COURSE_NOT_IN_PROGRAM(42334, "课程不在该项目培养计划中"),
+    MINOR_CLASS_TYPE_INVALID(42335, "教学班类型与项目类型不匹配"),
+    MINOR_NOT_APPROVED(42336, "项目申请未通过审核"),
+    MINOR_EXTEND_NOT_ELIGIBLE(42337, "当前不满足延长修读条件"),
+    MINOR_EXTEND_LIMIT(42338, "延长修读超过允许年限"),
+    MINOR_EXTEND_DUPLICATE(42339, "已有待审核的延长申请"),
+    MINOR_PROGRAM_DELETE_FORBIDDEN(42340, "项目已有申请或课程，不能删除"),
+    MINOR_APPLY_STATUS(42341, "项目申请状态不允许该操作"),
+    MINOR_EXTEND_STATUS(42342, "延长申请状态不允许该操作"),
     INTERNAL_ERROR(50001, "系统繁忙，请稍后重试");
 
     private final int code;
