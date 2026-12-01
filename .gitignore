@@ -60,3 +60,4 @@ test-output/
 # ---------- 其他 ----------
 *.tmp
 *.bak
+uploads/
