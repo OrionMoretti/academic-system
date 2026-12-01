@@ -548,6 +548,48 @@ const routes: RouteRecordRaw[] = [
         name: 'AdminCmsMessages',
         component: () => import('@/views/admin/cms/MessageManageView.vue'),
         meta: { title: '留言管理', roles: ADMIN_ROLES }
+      },
+      {
+        path: 'system/users',
+        name: 'AdminSystemUsers',
+        component: () => import('@/views/admin/system/UserManageView.vue'),
+        meta: { title: '用户管理', roles: ['SUPER_ADMIN', 'ADMIN'] }
+      },
+      {
+        path: 'system/roles',
+        name: 'AdminSystemRoles',
+        component: () => import('@/views/admin/system/RoleManageView.vue'),
+        meta: { title: '角色管理', roles: ['SUPER_ADMIN', 'ADMIN'] }
+      },
+      {
+        path: 'system/menus',
+        name: 'AdminSystemMenus',
+        component: () => import('@/views/admin/system/MenuManageView.vue'),
+        meta: { title: '菜单管理', roles: ['SUPER_ADMIN', 'ADMIN'] }
+      },
+      {
+        path: 'system/dicts',
+        name: 'AdminSystemDicts',
+        component: () => import('@/views/admin/system/DictManageView.vue'),
+        meta: { title: '数据字典', roles: ['SUPER_ADMIN', 'ADMIN'] }
+      },
+      {
+        path: 'system/rules',
+        name: 'AdminSystemRules',
+        component: () => import('@/views/admin/system/RuleConfigView.vue'),
+        meta: { title: '规则参数', roles: ['SUPER_ADMIN', 'ADMIN'] }
+      },
+      {
+        path: 'system/oper-logs',
+        name: 'AdminSystemOperLogs',
+        component: () => import('@/views/admin/system/OperLogView.vue'),
+        meta: { title: '操作日志', roles: ['SUPER_ADMIN', 'ADMIN', 'ACADEMIC_ADMIN'] }
+      },
+      {
+        path: 'system/login-logs',
+        name: 'AdminSystemLoginLogs',
+        component: () => import('@/views/admin/system/LoginLogView.vue'),
+        meta: { title: '登录日志', roles: ['SUPER_ADMIN', 'ADMIN', 'ACADEMIC_ADMIN'] }
       }
     ]
   },

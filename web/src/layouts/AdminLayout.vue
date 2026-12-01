@@ -88,6 +88,12 @@
             <span>{{ item.title }}</span>
           </el-menu-item>
         </el-menu-item-group>
+        <el-menu-item-group title="系统管理">
+          <el-menu-item v-for="item in systemItems" :key="item.path" :index="item.path">
+            <el-icon><component :is="item.icon" /></el-icon>
+            <span>{{ item.title }}</span>
+          </el-menu-item>
+        </el-menu-item-group>
       </el-menu>
 
       <div class="aside-footer">
@@ -247,6 +253,17 @@ const cmsItems = [
   { path: '/admin/cms/guides', title: '办事指南', icon: Document },
   { path: '/admin/cms/contacts', title: '联系方式', icon: OfficeBuilding },
   { path: '/admin/cms/messages', title: '留言管理', icon: Tickets }
+]
+
+/** 系统管理：账号、角色、菜单、字典、规则参数与审计日志。 */
+const systemItems = [
+  { path: '/admin/system/users', title: '用户管理', icon: User },
+  { path: '/admin/system/roles', title: '角色管理', icon: Collection },
+  { path: '/admin/system/menus', title: '菜单管理', icon: Memo },
+  { path: '/admin/system/dicts', title: '数据字典', icon: Tickets },
+  { path: '/admin/system/rules', title: '规则参数', icon: EditPen },
+  { path: '/admin/system/oper-logs', title: '操作日志', icon: Document },
+  { path: '/admin/system/login-logs', title: '登录日志', icon: Key }
 ]
 
 /** 学籍管理：学生主档、学期注册、学籍异动、毕业审核、证书。 */
