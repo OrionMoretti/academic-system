@@ -1,5 +1,7 @@
 # 高校学分制教务管理系统
 
+[![CI](https://github.com/OrionMoretti/academic-system/actions/workflows/ci.yml/badge.svg)](https://github.com/OrionMoretti/academic-system/actions/workflows/ci.yml)
+
 面向高校学分制教务场景的本科毕业设计项目，覆盖 **5 类角色、15 个功能模块、116 张业务表**，并实现选课高并发、自动排课、规则配置化和 RAG 智能教务问答等亮点。
 
 > 项目定位：教学与毕业设计演示，不替代学校真实生产系统。
@@ -45,7 +47,6 @@
 ├── jwc-common/        # 统一响应、错误码、分页、业务异常
 ├── jwc-framework/     # Security/JWT、MyBatis-Plus、全局异常、Redis TokenStore
 ├── jwc-system/        # 用户、角色、菜单、字典、规则参数、日志
-├── jwc-workflow/      # 预留扩展模块
 ├── jwc-academic/      # 教务业务：基础数据/培养方案/开课/选课/成绩/考试/学籍/预警/RAG 等
 ├── jwc-boot/          # 启动模块与配置
 ├── web/               # Vue 3 + TypeScript + Element Plus 前端
