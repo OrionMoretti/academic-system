@@ -45,7 +45,6 @@
 ├── jwc-common/        # 统一响应、错误码、分页、业务异常
 ├── jwc-framework/     # Security/JWT、MyBatis-Plus、全局异常、Redis TokenStore
 ├── jwc-system/        # 用户、角色、菜单、字典、规则参数、日志
-├── jwc-workflow/      # 预留扩展模块
 ├── jwc-academic/      # 教务业务：基础数据/培养方案/开课/选课/成绩/考试/学籍/预警/RAG 等
 ├── jwc-boot/          # 启动模块与配置
 ├── web/               # Vue 3 + TypeScript + Element Plus 前端

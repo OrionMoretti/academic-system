@@ -103,8 +103,7 @@
 ├─ jwc-common/                # Result、异常、枚举、工具、常量
 ├─ jwc-framework/             # Security/JWT、Redis、MyBatis-Plus、日志、数据权限
 ├─ jwc-system/                # 用户/角色/菜单/部门/字典/规则参数/日志
-├─ jwc-workflow/              # 流程定义、实例、任务、回调 SPI
-├─ jwc-academic/              # basedata/plan/teaching/enrollment/grade/exam/student/warning/...
+├─ jwc-academic/              # basedata/plan/teaching/enrollment/grade/exam/student/warning/... + 审批流
 ├─ jwc-boot/                  # 启动类、配置、Controller 装配（只做装配）
 ├─ web/                       # Vue 3 前端（admin + portal）
 ├─ sql/                       # 01_schema.sql / 02_data.sql / 03_demo_business.sql / migration/

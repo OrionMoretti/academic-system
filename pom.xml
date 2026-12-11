@@ -22,7 +22,6 @@
         <module>jwc-common</module>
         <module>jwc-framework</module>
         <module>jwc-system</module>
-        <module>jwc-workflow</module>
         <module>jwc-academic</module>
         <module>jwc-boot</module>
     </modules>
