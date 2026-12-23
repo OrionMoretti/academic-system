@@ -1,0 +1,44 @@
+# 教务管理系统后端 systemd 单元示例
+#
+# 使用方式：
+#   sudo cp deploy/jwc.service.example /etc/systemd/system/jwc.service
+#   sudo mkdir -p /etc/jwc /var/log/jwc
+#   sudo chown ohci:ohci /var/log/jwc
+#   # 创建 /etc/jwc/jwc.env，写入真实密钥（权限 600）：
+#   #   MYSQL_PASSWORD=...
+#   #   JWT_SECRET=...
+#   #   LLM_API_KEY=...
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now jwc
+#
+# 不要把真实密码、JWT 密钥、LLM Key 写进本文件或 Git。
+
+[Unit]
+Description=JWC Academic System Backend
+After=network.target mysql.service redis-server.service
+Wants=mysql.service redis-server.service
+
+[Service]
+Type=simple
+User=ohci
+Group=ohci
+WorkingDirectory=/srv/share/ohci/academic-system
+Environment="MYSQL_USERNAME=jwc_app"
+# 敏感配置集中在 /etc/jwc/jwc.env，权限建议 600
+EnvironmentFile=-/etc/jwc/jwc.env
+Environment="JWC_RAG_ENABLED=true"
+Environment="LLM_ENABLED=true"
+Environment="LLM_BASE_URL=https://api.deepseek.com/v1"
+Environment="LLM_MODEL=deepseek-chat"
+Environment="TZ=Asia/Shanghai"
+# PDF 中文字体：默认按 Windows 黑体 -> Linux 文泉驿/AR PL 字体回退；
+# 如需显式指定，在 /etc/jwc/jwc.env 中设置 JWC_PDF_FONT_PATH=/usr/share/fonts/.../xxx.ttf
+ExecStart=/usr/bin/java -Xms128m -Xmx384m -XX:MaxMetaspaceSize=192m -XX:+UseSerialGC -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai -jar /srv/share/ohci/academic-system/jwc-boot/target/jwc-boot-1.0.0.jar
+Restart=on-failure
+RestartSec=15
+SuccessExitStatus=143
+StandardOutput=append:/var/log/jwc/app.log
+StandardError=append:/var/log/jwc/error.log
+
+[Install]
+WantedBy=multi-user.target

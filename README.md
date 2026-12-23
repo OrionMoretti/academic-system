@@ -2,8 +2,10 @@
 
 [![CI](https://github.com/OrionMoretti/academic-system/actions/workflows/ci.yml/badge.svg)](https://github.com/OrionMoretti/academic-system/actions/workflows/ci.yml)
 
-面向高校学分制教务场景的本科毕业设计项目，覆盖 **5 类角色、15 个功能模块、116 张业务表**，并实现选课高并发、自动排课、规则配置化和 RAG 智能教务问答等亮点。
+面向高校学分制教务场景的本科毕业设计项目，覆盖 **5 类角色、15 个功能模块、116 张业务表 + 5 张 RAG 表**，并实现选课高并发、自动排课、规则配置化和 RAG 智能教务问答等亮点。
 
+> **公网演示**：<http://47.100.213.253/>（演示账号 `admin / 123456`，其余账号见下文；部署记录见 [`docs/38-公网部署说明.md`](docs/38-公网部署说明.md)）
+>
 > 项目定位：教学与毕业设计演示，不替代学校真实生产系统。
 
 ![登录页](docs/screenshots/login.png)
@@ -51,6 +53,7 @@
 ├── jwc-boot/          # 启动模块与配置
 ├── web/               # Vue 3 + TypeScript + Element Plus 前端
 ├── sql/               # 建表、基础数据与各模块演示数据
+├── deploy/            # Nginx、systemd 部署模板与部署手册
 ├── docs/              # 架构、数据库、接口、规则映射、各模块设计与自测
 └── tools/             # 截图、冒烟测试、数据生成脚本
 ```
@@ -77,13 +80,17 @@ mysql -uroot -p jwc < sql/02_data.sql
 mysql -uroot -p jwc < sql/03_demo_business.sql
 ```
 
-其余模块演示数据可按需导入：
+再导入各业务模块演示数据（`11/13/14` 不新增表，可跳过）：
 
 ```bash
-mysql -uroot -p jwc < sql/04_module4_demo.sql
-# ... 05 ~ 12
-mysql -uroot -p jwc < sql/15_module15_rag.sql
+for f in 04_module4_demo 05_module5_demo 06_module6_demo 07_module7_demo \
+         08_module8_demo 09_module9_demo 10_module10_demo 12_module12_demo \
+         15_module15_rag; do
+  mysql -uroot -p jwc < "sql/${f}.sql"
+done
 ```
+
+导入完成后共 **121 张表**（116 张业务表 + 5 张 RAG 表）。`01_schema.sql` 会重建表，`02/03` 及其余模块脚本可重复执行；详细说明与核对 SQL 见 [`deploy/README.md`](deploy/README.md)。
 
 ### 3. 启动后端
 
@@ -163,6 +170,15 @@ pnpm build
 - [`docs/04-业务规则落地映射.md`](docs/04-业务规则落地映射.md)
 - [`docs/08-模块1-启动与自测.md`](docs/08-模块1-启动与自测.md)
 - [`docs/37-模块15-智能教务问答RAG-启动与自测.md`](docs/37-模块15-智能教务问答RAG-启动与自测.md)
+- [`docs/38-公网部署说明.md`](docs/38-公网部署说明.md)：公网环境、部署过程、问题处理与验证记录
+
+## 公网部署
+
+- 演示地址：<http://47.100.213.253/>
+- 部署手册（Nginx + systemd + MySQL + Redis）：[`deploy/README.md`](deploy/README.md)
+- 验收用部署记录：[`docs/38-公网部署说明.md`](docs/38-公网部署说明.md)
+
+部署要点：Nginx 80 托管前端并反代 `/api/`；Spring Boot 默认只监听 `127.0.0.1:8080`；MySQL/Redis 仅本机；PDF 字体自动回退 Windows/Linux 中文字体。公网环境只用于毕业设计演示，正式上线前需改默认密码、启用 HTTPS 并收紧接口文档/SSH 访问。
 
 ## 设计亮点
 

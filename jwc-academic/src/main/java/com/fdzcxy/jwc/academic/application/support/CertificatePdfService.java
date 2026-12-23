@@ -1,6 +1,7 @@
 package com.fdzcxy.jwc.academic.application.support;
 
 import com.fdzcxy.jwc.academic.grade.service.TranscriptPdfService;
+import com.fdzcxy.jwc.academic.support.PdfFontSupport;
 import com.fdzcxy.jwc.common.api.ErrorCode;
 import com.fdzcxy.jwc.common.exception.BizException;
 import org.apache.pdfbox.pdmodel.PDDocument;
@@ -64,11 +65,9 @@ public class CertificatePdfService {
     }
 
     private byte[] simpleCertificate(String title, Map<String, Object> s) {
-        File fontFile = new File(fontPath);
-        if (!fontFile.exists()) {
-            throw new BizException(ErrorCode.CERTIFICATE_GENERATE_FAILED, "证明文件字体不存在：" + fontPath);
-        }
         try (PDDocument doc = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
+            // 优先读取 jwc.pdf.font-path；Windows 开发机与 Linux 部署机按候选路径自动回退
+            File fontFile = PdfFontSupport.resolve(fontPath);
             PDType0Font font = PDType0Font.load(doc, fontFile);
             PDPage page = new PDPage();
             doc.addPage(page);
@@ -81,7 +80,7 @@ public class CertificatePdfService {
                         "系我院 " + str(s.get("dept_name")) + " " + str(s.get("major_name"))
                                 + " 专业 " + str(s.get("grade_year")) + " 级学生。");
                 y = text(cs, font, 12, 70, y - 28,
-                        "班级：" + str(s.get("class_name")) + "    性别：" + str(s.get("gender")));
+                        "班级：" + str(s.get("class_name")) + "    性别：" + genderText(s.get("gender")));
                 y = text(cs, font, 12, 70, y - 28,
                         "身份证号：" + WorkflowSupport.mask(str(s.get("id_card_no"))));
                 y = text(cs, font, 12, 70, y - 28,
@@ -108,6 +107,18 @@ public class CertificatePdfService {
         cs.showText(text == null ? "" : text);
         cs.endText();
         return y;
+    }
+
+    /**
+     * 数据库存储的性别代码转中文：1=男、2=女；兼容 M/F 与中文原值。
+     */
+    private String genderText(Object value) {
+        String raw = str(value).trim();
+        return switch (raw.toUpperCase()) {
+            case "1", "M", "MALE", "男" -> "男";
+            case "2", "F", "FEMALE", "女" -> "女";
+            default -> raw;
+        };
     }
 
     private String str(Object value) {

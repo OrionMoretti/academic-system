@@ -1,6 +1,7 @@
 package com.fdzcxy.jwc.academic.grade.service;
 
 import com.fdzcxy.jwc.academic.grade.support.GradeSupport;
+import com.fdzcxy.jwc.academic.support.PdfFontSupport;
 import com.fdzcxy.jwc.common.exception.BizException;
 import com.fdzcxy.jwc.common.api.ErrorCode;
 import lombok.RequiredArgsConstructor;
@@ -33,9 +34,12 @@ public class TranscriptPdfService {
     private String fontPath;
 
     public byte[] transcript(Long studentId) {
-        File fontFile = new File(fontPath);
-        if (!fontFile.exists()) {
-            throw new BizException(ErrorCode.INTERNAL_ERROR, "成绩单中文字体不存在：" + fontPath);
+        // 优先读取 jwc.pdf.font-path；Windows 开发机与 Linux 部署机按候选路径自动回退
+        File fontFile;
+        try {
+            fontFile = PdfFontSupport.resolve(fontPath);
+        } catch (java.io.IOException e) {
+            throw new BizException(ErrorCode.INTERNAL_ERROR, "成绩单中文字体不存在：" + e.getMessage());
         }
         Map<String, Object> data = queryService.transcript(studentId);
         try (PDDocument doc = new PDDocument(); ByteArrayOutputStream out = new ByteArrayOutputStream()) {
