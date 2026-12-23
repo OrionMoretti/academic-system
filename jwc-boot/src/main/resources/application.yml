@@ -1,5 +1,8 @@
 server:
   port: 8080
+  # 默认只监听回环地址，公网只经 Nginx 80 反向代理访问，避免 8080 直接暴露；
+  # 如确需局域网直连，可设置环境变量 SERVER_ADDRESS=0.0.0.0
+  address: ${SERVER_ADDRESS:127.0.0.1}
   servlet:
     context-path: /
 
@@ -72,4 +75,5 @@ knife4j:
 logging:
   level:
     com.fdzcxy.jwc: info
-    com.fdzcxy.jwc.academic.mapper: debug
+    # SQL 日志默认只记录 info；本地排障可设 JWC_SQL_LOG_LEVEL=debug
+    com.fdzcxy.jwc.academic.mapper: ${JWC_SQL_LOG_LEVEL:info}
