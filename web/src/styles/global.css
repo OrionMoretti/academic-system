@@ -197,7 +197,8 @@ a {
   border-radius: var(--jwc-radius);
   background: var(--jwc-card);
   box-shadow: var(--jwc-shadow);
-  backdrop-filter: blur(10px);
+  /* 注意：不要在这里使用 backdrop-filter。它会让卡片成为 fixed 子元素的包含块，
+     而 el-dialog 默认渲染在卡片内部；弹窗遮罩会被卡片裁剪，导致弹窗只显示半截。 */
   transition: box-shadow 0.22s ease;
 }
 
