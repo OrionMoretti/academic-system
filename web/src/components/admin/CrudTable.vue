@@ -67,7 +67,13 @@
       />
     </div>
 
-    <el-dialog v-model="dialogVisible" :title="editingId ? '编辑' : '新增'" width="620px" destroy-on-close>
+    <el-dialog
+      v-model="dialogVisible"
+      :title="editingId ? '编辑' : '新增'"
+      width="620px"
+      append-to-body
+      destroy-on-close
+    >
       <el-form ref="formRef" :model="form" :rules="rules" label-width="110px">
         <el-form-item v-for="field in fields" :key="field.prop" :label="field.label" :prop="field.prop">
           <el-input
